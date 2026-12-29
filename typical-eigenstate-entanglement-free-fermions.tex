@@ -1,0 +1,1452 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,lmodern,array,booktabs,longtable,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Typical eigenstate entanglement of translation-invariant free fermions},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{dfn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sref}{S^{0}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\fig}[2]{\includegraphics[width=#1\linewidth]{fig/#2.pdf}}
+\emergencystretch=3em
+\raggedbottom
+
+\makeatletter\def\@settitle{\begin{center}\LARGE\bfseries\@title\end{center}}\makeatother
+\title[Entanglement of typical free-fermion eigenstates]{Typical eigenstate entanglement of translation-invariant free fermions}
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{Primary 82B10, 81P42; Secondary 15B05, 15B52, 46L54, 52B20}
+\keywords{entanglement entropy, Page curve, free fermions, XY chain, eigenstates, random Toeplitz matrices, flow polytopes}
+
+\usepackage{placeins}
+\begin{document}
+\pagestyle{plain}
+
+\begin{abstract}
+Hackl, Vidmar, Rigol and Bianchi conjectured that, to leading order in the volume, the average eigenstate entanglement of a translation-invariant quadratic fermion Hamiltonian does not depend on the Hamiltonian. We prove this in every dimension, state by state. For regions of a fixed shape the variance over eigenstates is of the order of the volume, with a Gaussian limit common to all Hamiltonians. In thermal and generalised Gibbs ensembles, mean and variance are momentum averages of their values at constant filling. In a chain away from criticality two Hamiltonians give almost every eigenstate the same entropy up to a vanishing error. The common curve is a sum of volumes of flow polytopes. This gives seven terms at small fraction, bounds at two fractions, and a proof that it lies below the curve of random Gaussian states. It depends on the shape of the region. For the particle-conserving model with one orbital per site on a finite abelian group, the additive energy of a small region governs its average and fluctuations. A region of positive density has a variance of the order of the volume exactly when one of its Fourier coefficients is that large.
+\end{abstract}
+
+\date{29 December 2026}
+\maketitle
+\markboth{ENTANGLEMENT OF TYPICAL FREE-FERMION EIGENSTATES}{ENTANGLEMENT OF TYPICAL FREE-FERMION EIGENSTATES}
+
+\section{Introduction}\label{ntsec:1}
+
+Page~\cite{Pag93} showed that a random pure state of a large system is almost maximally entangled: a region with a fraction $f\le\frac12$ of the sites has entropy close to $\abs A\ln 2$, and the correction is small. Energy eigenstates of free fermions behave differently. Vidmar, Hackl, Bianchi and Rigol~\cite{VHBR17} showed that the average entropy of the eigenstates of a translation-invariant hopping chain is still proportional to $\abs A$, but with a coefficient strictly below $\ln 2$ that depends on $f$. They also gave bounds on this average that hold for translation-invariant quadratic models in general, and showed for the hopping chain that the fluctuation of the entropy per site vanishes, so that its typical eigenstates are close to the average. Their exact enumeration up to $38$ sites also indicates that the variance grows like $0.020\,V$ for an interval of half the chain~\cite{VHBR17}. Hackl, Vidmar, Rigol and Bianchi~\cite{HVRB19} studied the XY chain in a transverse field, computed bounds and a small-$f$ expansion, and conjectured that the leading coefficient is the same for every translation-invariant quadratic fermion model, in any dimension, and that it is also the entropy of almost every eigenstate. The review of Bianchi, Hackl, Kieburg, Rigol and Vidmar~\cite{BHKRV22} states this as a conjecture and records that no closed form for the curve is known. For random quadratic Hamiltonians, and for random Gaussian states, the corresponding curve is explicit~\cite{LRV20,BHK21}, and it is a different one.
+
+The question is whether the curve sees the Hamiltonian. The eigenstates of two translation-invariant models differ by a Bogoliubov transformation $U(k)$ which mixes, at each momentum $k$, the orbitals and the particles with the holes. One cannot compare the reduced states perturbatively, since $U(k)$ is in no sense close to the identity, and in the critical cases it is not even continuous. What gets past this is that $U$ is one unitary $W$ on the whole lattice, and that $W$ almost commutes with the projection $P_A$ onto a region with small boundary:
+\begin{equation}\label{eq:idea}
+\frac{\norm{[P_A,W]}_2^2}{2r\abs A}=\sum_{z}\rho(z)\,\frac{\abs{A\triangle(A+z)}}{\abs A}\longrightarrow 0,
+\end{equation}
+where $\rho$ is a probability distribution on the lattice read off from $W$ (Figure~\ref{fig:mechanism}). The reduced correlation matrix in the state of one model is therefore, after a unitary change of basis, a small perturbation in Hilbert--Schmidt norm of the reduced correlation matrix of a model with $U=1$ and the same occupation numbers. A continuity estimate for the entropy turns this into the theorem. Only almost-commutation in the normalised Hilbert--Schmidt norm is used, so no gap and no smoothness of $U$ is needed.
+
+\begin{figure}[htb]
+\centering
+\fig{0.95}{overview}
+\caption{The entropy per site of the region, in units of $\ln 2$, against the fraction $f$. Blue: averages over random eigenstates of a chain of $256$ sites with $A$ an interval; blue line: the series of Theorem~\ref{thm:series}; black bars: the bounds of Theorem~\ref{thm:bounds}. Orange: the curve for random Gaussian states~\cite{BHK21}. Green: $A$ formed by every $q$-th site, where $f=1/q$ (Proposition~\ref{prop:comb}).}
+\label{fig:overview}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\fig{0.95}{mechanism}
+\caption{The kernel $w(z)$ of the Bogoliubov transformation is concentrated near $z=0$ on average. It moves weight out of the region $A$ only from sites near the boundary of $A$.}
+\label{fig:mechanism}
+\end{figure}
+
+The results are the following. Theorem~\ref{thm:state} is the estimate for a single eigenstate, valid at every system size and for every region, with an explicit error. Theorem~\ref{thm:universal} is the conjecture of~\cite{HVRB19}: for a given sequence of regions the average entropy per site does not depend on the Hamiltonian to leading order, and almost every eigenstate is close to the average. Theorem~\ref{thm:rate} gives the order of the largest difference between two models: the size of the boundary when $U$ is analytic, and $\ln\abs A$ for an interval when $U$ jumps. Theorem~\ref{thm:typ} says that in a chain with analytic $U$ the difference itself goes to zero for almost every eigenstate. Theorem~\ref{thm:clt} treats the fluctuations in every dimension: the variance of $S_A$ over eigenstates is asymptotically $rV\sigma^2$ with $\sigma^2>0$, and $(S_A-\E S_A)/\sqrt{rV}$ tends to a Gaussian, with $\sigma^2$ fixed by the shape of the region alone. Theorem~\ref{thm:gge} extends this to thermal and generalised Gibbs ensembles. The comments after the conjecture also expect no dependence on the shape of a regular region; Proposition~\ref{prop:box} shows that there is one. Since all models agree, the curve can be computed from the simplest one, where $U=1$. There the restriction of the correlation matrix to an interval is a compression of a random circulant matrix, and its moments are sums of volumes of flow polytopes (Theorem~\ref{thm:finite} and Theorem~\ref{thm:limit}). This has the same structure as the moment formula of Bryc, Dembo and Jiang~\cite{BDJ06} and of Hammond and Miller~\cite{HM05} for random Toeplitz matrices, and at small $f$ the two coincide: the leading term of the $2m$-th moment is the $2m$-th moment of the limit law of random Toeplitz matrices (Theorem~\ref{thm:toeplitz}). From the volumes we obtain
+\[
+1-s(f)=\frac{1}{\ln 2}\Big(\frac f2+\frac{2f^2}{9}+\frac{f^3}{5}+\frac{59f^4}{210}+\frac{65f^5}{126}+\frac{24683f^6}{24255}+\frac{12541f^7}{10010}\Big)+O(f^8),
+\]
+where $s(f)$ is the limit of the average of $S_A/(\abs A\ln2)$ for an interval (Figure~\ref{fig:overview}). The first four coefficients are those of~\cite{HVRB19}. Theorem~\ref{thm:bounds} gives
+\[
+0.793595\le s(\tfrac14)\le 0.794333,\qquad 0.536932\le s(\tfrac12)\le 0.540486 .
+\]
+Theorem~\ref{thm:strict} shows that $s(f)<s_{\mathrm{Gauss}}(f)$ for every $f\in(0,1)$, where $s_{\mathrm{Gauss}}$ is the curve of random Gaussian states: two exact moments already separate them. The value $0.5378(1)$ reported numerically for $f=\frac12$~\cite{HVRB19,BHKRV22} lies in the second interval; the value $2-1/\ln 2=0.5573\dots$ for random Gaussian states does not. Section~\ref{sec:shape} shows what the hypothesis of a small boundary is for. A square and a strip in $\Z^2$ have different curves, and on every second site of a chain it depends on the Hamiltonian:
+\[
+s_{\mathrm{comb}}=\frac38+\frac{1}{8\ln 2}\int_0^{2\pi}F(\theta_k)\,\frac{dk}{2\pi}\ \ge\ \frac12 ,
+\]
+with $F$ and the angle $\theta_k$ given in Proposition~\ref{prop:comb}. For a small region with no shape at all, in any finite abelian group, Theorem~\ref{thm:energy} expresses the average through the additive energy of the region, and shows that the variance is $(1+o(1))$ times an explicit multiple of the fourth moment of its Fourier transform whenever that moment is not too small. Large fluctuations therefore force additive structure. For the average the second and fourth moments suffice; a variance needs a bound on every even trace, which is where the convexity of Klein's inequality enters. To the next order the variance also involves the third energy $\sum_h\abs{A\cap(A+h)}^3$ (Theorem~\ref{thm:energy2}), so that regions with the same autocorrelation fluctuate alike to that order, while beyond it they need not (Proposition~\ref{prop:sharp}). For an interval the variance is given through the following order, for every R\'enyi order from one on (Proposition~\ref{prop:interval5}). For an interval the average and the variance also obey a reciprocity law in the length and the size of the ring, which rules out order-one corrections in the expansion in the density (Proposition~\ref{prop:recip}). For a box in any dimension the same law leaves in these expansions no term proportional to the area of its boundary. Among regions of positive density, those which fluctuate in proportion to the volume are exactly those with a Fourier coefficient comparable to their size. The others have, to leading order, the average entanglement of random Gaussian states (Theorem~\ref{thm:flat}, Corollary~\ref{cor:extensive}). Section~\ref{sec:exp} describes what an experiment with a programmable quantum processor or a quantum gas microscope would measure. The symbols are listed in the \hyperref[sec:notation]{table of notation} at the end.
+
+The estimates used are classical. Theorem~\ref{thm:state} rests on the theorem of Hoffman and Wielandt~\cite{HW53}, the concentration statements on the bounded differences inequality~\cite{McD89}, and the entropy formula is that of Peschel~\cite{VLRK03,Pes03}. Theorem~\ref{thm:comm} uses the inequality of Rotfel'd~\cite{Rot67,Tho76}, and Theorem~\ref{thm:clt} the inequality of Efron and Stein~\cite{ES81} and a central limit theorem for finitely dependent fields~\cite{BR89}. Theorem~\ref{thm:rate} uses the bounds of Beckermann and Townsend for matrices with displacement structure~\cite{BT17}. Jafarizadeh and Rajabpour~\cite{JR19} studied the entropy of excited states of free fermions and harmonic oscillators, numerically and through subsystem traces, and the closeness of the XY and hopping values was observed already in~\cite{HVRB19}.
+
+\section{Setting}\label{ntsec:2}
+This section fixes the models, their eigenstates and the formula for the entropy.
+
+\subsection{Models and eigenstates}
+\phantomsection\label{def:lattice}Let $\Lambda=(\Z/N)^d$, with $V=N^d$ sites and $r$ orbitals on each site, and \phantomsection\label{def:orb}let $c_{x\beta}$ be the annihilation operators, $x\in\Lambda$, $\beta\le r$. \phantomsection\label{def:Psi}Write $\Psi_x=(c_{x1},\dots,c_{xr},c^\dagger_{x1},\dots,c^\dagger_{xr})$. \phantomsection\label{def:K}Momenta run over $K=\{2\pi(m+\zeta)/N:\ m\in(\Z/N)^d\}$ with a fixed $\zeta\in\{0,\frac12\}^d$, so that $-K=K$ modulo $2\pi$.
+
+A translation-invariant quadratic Hamiltonian is diagonalised by a transformation which acts separately at each momentum: \phantomsection\label{def:U}there are unitary matrices $U(k)$ of order $2r$, $k\in K$, such that the components of
+\[
+\big(\eta_{k1},\dots,\eta_{kr},\eta^\dagger_{-k,1},\dots,\eta^\dagger_{-k,r}\big)^{T}=U(k)\,\big(c_{k1},\dots,c_{kr},c^\dagger_{-k,1},\dots,c^\dagger_{-k,r}\big)^{T}
+\]
+are fermion operators and $H=\sum_{k,\alpha}\omega_\alpha(k)\big(\eta^\dagger_{k\alpha}\eta_{k\alpha}-\frac12\big)$. \phantomsection\label{def:n}An \emph{eigenstate} $\ket n$ below is a common eigenvector of all $\eta^\dagger_{k\alpha}\eta_{k\alpha}$, with eigenvalues $n_{k\alpha}\in\{0,1\}$; there are $2^{rV}$ of them and they form a basis. When the spectrum of $H$ is degenerate this is the basis which translation-invariant perturbations select, as in~\cite{HVRB19}.
+
+\phantomsection\label{def:model}By a \emph{model} we mean a function $U$ from the torus $\T^d$ to the unitary group of order $2r$ which is Riemann integrable and satisfies the particle--hole symmetry which makes the $\eta$ fermion operators; on the lattice of side $N$ one uses its values on $K$. No condition is put on the frequencies $\omega_\alpha$. Critical models are allowed: there $U$ jumps at some momenta.
+
+\subsection{Entropy}
+\phantomsection\label{def:G}The state $\ket n$ is Gaussian, so the entropy $S_A(n)$ of a set of sites $A\subset\Lambda$ is determined by the correlation matrix $G=\langle\Psi\Psi^\dagger\rangle-\frac12$, a Hermitian matrix of order $2rV$ with eigenvalues $\pm\frac12$. Let $P$ be the projection onto the $2r\abs A$ coordinates with $x\in A$, and $h(p)=-p\ln p-(1-p)\ln(1-p)$. Then~\cite{VLRK03,Pes03}
+\begin{equation}\label{eq:S}
+S_A(n)=\tfrac12\tr_{PAR}\, h\big(\tfrac12+PGP\big),
+\end{equation}
+where $\tr_{PAR}$ is the trace over the range of $P$.
+
+\phantomsection\label{def:D}Let $D$ be the matrix which multiplies, at momentum $k$, by the diagonal matrix with entries $\frac12-n_{k\alpha}$ and $n_{-k,\alpha}-\frac12$, and \phantomsection\label{def:W}let $W$ be the translation-invariant unitary whose symbol is $U$. Then
+\begin{equation}\label{eq:G}
+G=W^\dagger D\,W .
+\end{equation}
+\phantomsection\label{def:ref}The model with $U=1$ consists of $r$ decoupled chains (or lattices) which conserve the number of particles, and its correlation matrix is $D$. We call it the \emph{reference model}. \phantomsection\label{def:tr}Writing $\tr$ for the trace of a matrix, its entropy in the state with the same occupation numbers is
+\begin{equation}\label{eq:ref}
+\begin{gathered}
+\Sref_A(n)=\sum_{\alpha=1}^r\tr h\big(C_A(n_\alpha)\big),\\
+C_A(n_\alpha)(x,y)=\frac1V\sum_{k\in K}n_{k\alpha}\,e^{ik\cdot(x-y)},\qquad x,y\in A .
+\end{gathered}
+\end{equation}
+
+\phantomsection\label{def:rho}Finally let $w(x-y)$, a matrix of order $2r$, be the kernel of $W$, and $\rho(z)=\norm{w(z)}_2^2/2r$. Unitarity gives $\sum_{z\in\Lambda}\rho(z)=1$.
+
+\section{Universality}\label{ntsec:3}
+
+\begin{thm}\label{thm:state}
+For every model, every $N$, every $A\subset\Lambda$ and every eigenstate,
+\phantomsection\label{def:epsA}\[
+\abs{S_A(n)-\Sref_A(n)}\le 2r\abs A\;\eta\Big(\frac{\varepsilon_A}{\sqrt2}\Big),\qquad \varepsilon_A^2=\sum_{z\in\Lambda}\rho(z)\,\frac{\abs{A\triangle(A+z)}}{\abs A},
+\]
+\phantomsection\label{def:eps}where $\eta(\delta)=h(\min\{\delta,\frac12\})$.
+
+\end{thm}
+
+\begin{proof}
+Put $Q=W^\dagger PW$. This is a projection, and by~\eqref{eq:G}
+\[
+QGQ=W^\dagger (PDP)\,W .
+\]
+So $QGQ$ has the spectrum of $PDP$. Let $g(x)=h(\frac12+x)-\ln2$ on $[-\frac12,\frac12]$; then $g(0)=0$, and by~\eqref{eq:S}
+\[
+S_A(n)-\Sref_A(n)=\tfrac12\big(\tr g(PGP)-\tr g(QGQ)\big),
+\]
+both traces over the whole space. Next,
+\[
+PGP-QGQ=(P-Q)\,GP+QG\,(P-Q),
+\]
+and $\norm G=\frac12$, so $\norm{PGP-QGQ}_2\le\norm{P-Q}_2=\norm{PW-WP}_2$. A matrix element of $[P,W]$ between $x$ and $y$ is $(1_A(x)-1_A(y))\,w(x-y)$, hence
+\[
+\norm{[P,W]}_2^2=\sum_{z}\norm{w(z)}_2^2\,\#\{y:1_A(y+z)\ne 1_A(y)\}=2r\abs A\,\varepsilon_A^2 .
+\]
+Let $\lambda_1\ge\lambda_2\ge\cdots$ and $\tau_1\ge\tau_2\ge\cdots$ be the eigenvalues of $PGP$ and of $QGQ$, and $\delta_i=\abs{\lambda_i-\tau_i}$. By the theorem of Hoffman and Wielandt~\cite{HW53}, $\sum_i\delta_i^2\le 2r\abs A\,\varepsilon_A^2$. Each matrix has rank at most $2r\abs A$, so at most $M=4r\abs A$ of the $\delta_i$ are non-zero.
+
+The function $h$ is concave with $h(0)=0$, hence subadditive, and $h(p)=h(1-p)$; these two facts give $\abs{h(p)-h(q)}\le h(\abs{p-q})$ for $p,q\in[0,1]$. Therefore $\abs{g(\lambda_i)-g(\tau_i)}\le\eta(\delta_i)$. The function $\eta$ is concave and nondecreasing, so by Jensen's inequality
+\[
+\sum_i\eta(\delta_i)\le M\,\eta\Big(\big(\tfrac1M\textstyle\sum_i\delta_i^2\big)^{1/2}\Big)\le 4r\abs A\;\eta\Big(\frac{\varepsilon_A}{\sqrt2}\Big).
+\]
+(The right side of the first inequality increases with $M$, so one may take $M=4r\abs A$ also when this exceeds the dimension.)
+\end{proof}
+
+\begin{cor}\label{cor:spectrum}
+Let $\nu$ and $\nu^0$ be the empirical distributions of the eigenvalues of $PGP$ and of $PDP$ on the ranges of $P$. Their Wasserstein distance is at most $\sqrt2\,\varepsilon_A$. Consequently, for every Lipschitz function $\varphi$ of the reduced correlation matrix, $\abs{\tr_{PAR}\varphi(PGP)-\tr_{PAR}\varphi(PDP)}\le 2\sqrt2\, r\abs A\,\varepsilon_A\,\mathrm{Lip}(\varphi)$.
+\end{cor}
+
+\begin{proof}
+With $\lambda_i$, $\tau_i$ as above, $\sum_i\abs{\lambda_i-\tau_i}$ equals $2r\abs A$ times the distance between $\nu$ and $\nu^0$, since the padding zeros occur equally often in both lists. By the Cauchy--Schwarz inequality over the at most $4r\abs A$ non-zero differences the sum is at most $(4r\abs A\cdot 2r\abs A\,\varepsilon_A^2)^{1/2}$.
+\end{proof}
+
+By Corollary~\ref{cor:spectrum} and Lemma~\ref{lem:eps} below, the entanglement spectrum, and with it every R\'enyi entropy of positive order, is therefore universal in the same sense as $S_A$. For number-conserving models this includes the statistics of the particle number in $A$: the same argument applies to the particle block alone, which $W$ preserves. For paired models it does not: the variance of the particle number also contains the anomalous correlations $\langle c_xc_y\rangle$, and it is not a function of that spectrum.
+
+\begin{dfn}
+A sequence of finite sets $A_N\subset\Z^d$, each inside a box of side $N$ (and regarded as a subset of $\Lambda$), is a \emph{F\o lner sequence} if $\abs{A_N\triangle(A_N+z)}/\abs{A_N}\to0$ for every $z\in\Z^d$. Intervals, boxes and dilates of a fixed domain with a boundary of measure zero are examples.
+\end{dfn}
+
+\begin{lem}\label{lem:eps}
+For a model $U$ and a F\o lner sequence, $\varepsilon_{A_N}\to0$.
+\end{lem}
+
+\begin{proof}
+Index $\Lambda$ by $z\in(-N/2,N/2]^d$. For fixed $z$, the matrix
+\[
+w_N(z)=V^{-1}\sum_{k\in K}U(k)\,e^{ik\cdot z}
+\]
+is a Riemann sum for the Fourier coefficient $\hat U(z)$ and converges to it. So $\rho_N(z)\to\rho(z)=\norm{\hat U(z)}_2^2/2r$ pointwise. By Parseval's identity $\sum_z\rho(z)=1=\sum_z\rho_N(z)$, and Scheff\'e's lemma gives $\sum_z\abs{\rho_N(z)-\rho(z)}\to0$. \phantomsection\label{def:bN}Put $b_N(z)=\abs{A_N\triangle(A_N+z)}/\abs{A_N}$, computed in $\Lambda$. It is at most $2$, it is no larger than the same quantity computed in $\Z^d$, and so it tends to $0$ for every $z$. Hence, by dominated convergence,
+\[
+\varepsilon_{A_N}^2\le\sum_z\rho(z)\,b_N(z)+2\sum_z\abs{\rho_N(z)-\rho(z)}\longrightarrow0 .\qedhere
+\]
+\end{proof}
+
+\begin{lem}\label{lem:conc}
+Let the occupation numbers be independent and uniform. For all $t>0$,
+\[
+\mathbb P\Big(\abs{\Sref_A-\E\,\Sref_A}\ge t\Big)\le 2\exp\Big(-\frac{2t^2}{rV\ln^22}\Big).
+\]
+\end{lem}
+
+\begin{proof}
+Changing one $n_{k\alpha}$ changes $C_A(n_\alpha)$ by plus or minus a positive matrix of rank one. The eigenvalues $\lambda_i$ before and $\lambda_i'$ after the change interlace, so the intervals between $\lambda_i$ and $\lambda_i'$ have disjoint interiors, and $\sum_i(h(\lambda_i')-h(\lambda_i))$ equals, up to sign, the integral of $h'$ over their union. That integral lies between $-\ln2$ and $\ln2$. The bounded differences inequality~\cite{McD89}, applied to the $rV$ occupation numbers, gives the claim.
+\end{proof}
+
+\begin{thm}\label{thm:universal}
+\phantomsection\label{def:Sone}Fix a F\o lner sequence $A_N$ and $r\ge1$, and let $\Sref_{1}$ be the entropy of the reference model with one orbital. Then for every model
+\[
+\max_{n}\frac{\abs{S_{A_N}(n)-\Sref_{A_N}(n)}}{\abs{A_N}}\longrightarrow0,\qquad \frac{\E\,S_{A_N}}{r\abs{A_N}}-\frac{\E\,\Sref_{1,A_N}}{\abs{A_N}}\longrightarrow 0 .
+\]
+If in addition $\abs{A_N}/V\to f>0$, then for every $\delta>0$ the fraction of eigenstates with $\abs{S_{A_N}(n)-\E\,S_{A_N}}>\delta\abs{A_N}$ tends to zero exponentially fast in $V$.
+\end{thm}
+
+\begin{proof}
+The first limit is Theorem~\ref{thm:state} with Lemma~\ref{lem:eps}; the bound of Theorem~\ref{thm:state} does not depend on $n$. Since $\Sref_{A}(n)$ is a sum of $r$ independent copies of $\Sref_{1,A}$, the second follows by averaging. The third follows from the first and Lemma~\ref{lem:conc} with $t=\delta\abs{A_N}/2$.
+\end{proof}
+
+So the average entropy per site does not depend on the model, and almost all eigenstates have it. The figures of this section are for the XY chain
+\[
+H=-\sum_j\Big(\tfrac{1+\gamma}{2}\sigma^x_j\sigma^x_{j+1}+\tfrac{1-\gamma}{2}\sigma^y_j\sigma^y_{j+1}+h_z\,\sigma^z_j\Big)
+\]
+at $\gamma=1$ and $h_z=\frac12,2,1$ (the last is the critical Ising chain). Here $r=1$, and one may take $U(k)=e^{i\theta_k/2}$ times the rotation by $\theta_k/2$, where \phantomsection\label{def:theta}$n(k)=(\gamma\sin k,\,h_z-\cos k)/\abs{\cdot}=(\sin\theta_k,\cos\theta_k)$. With this choice $\rho(z)=\frac12\big(\delta_{z0}+\abs{\hat e(z)}^2\big)$ with $e(k)=e^{i\theta_k}$. Figure~\ref{fig:profile} shows $\rho$ and $\varepsilon_A$; Figure~\ref{fig:scatter} compares single eigenstates; Figure~\ref{fig:rate} compares the differences with the bound of Theorem~\ref{thm:state}; Figure~\ref{fig:concentration} shows the concentration of Lemma~\ref{lem:conc}.
+
+\begin{figure}[htb]
+\centering
+\fig{0.98}{profile}
+\caption{Left: the distribution $\rho(z)$. It decays exponentially away from criticality and like $z^{-2}$ for the critical chain. Right: the quantity $\varepsilon_A$ of Theorem~\ref{thm:state} for an interval in a ring of twice its length.}
+\label{fig:profile}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\fig{0.98}{scatter}
+\caption{Theorem~\ref{thm:state} state by state: $300$ random occupation patterns on a ring of $160$ sites, $A$ an interval of $80$. Each point compares the XY chain with the reference chain for the same pattern.}
+\label{fig:scatter}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\fig{0.98}{rate}
+\caption{Left: mean (lines with dots) and largest (dotted) difference per site over the sampled eigenstates, ring of length $2\abs A$. Right: the bound of Theorem~\ref{thm:state} and the largest difference seen. The bound proves the limit; the differences seen are much smaller. They fall like $1/\abs A$ for the critical Ising chain and like $\abs A^{-2}$ for the two other chains.}
+\label{fig:rate}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\fig{0.8}{concentration}
+\caption{The distribution of $\Sref_A/(\abs A\ln2)$ over eigenstates, $A$ half of the ring. The dashed line marks $0.53788$.}
+\label{fig:concentration}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\fig{0.98}{fluct}
+\caption{Theorem~\ref{thm:clt} for an interval of half the chain. Left: the variance over eigenstates divided by the number $V$ of sites, for the reference chain and three XY chains, the last one critical for $h_z=1$; bars are sampling errors. Right: the centred entropy of the reference chain at $V=256$, divided by $\sqrt V$, against the normal density of variance $0.0198$.}
+\label{fig:variance}
+\end{figure}
+
+\FloatBarrier
+\subsection{The order of the largest difference}
+Theorem~\ref{thm:state} gives the limit, but not the rate: it spreads the Hilbert--Schmidt norm of $[P,W]=PW-WP$ evenly over all eigenvalues. The singular values of this commutator decay fast, and using them gives the order of the largest difference. \phantomsection\label{def:sj}Let $s_1,s_2,\dots$ be its nonzero singular values. They are at most $1$, because $[P,W]=W\,(W^\dagger PW-P)$ and the bracket is a difference of two projections. \phantomsection\label{def:Theta}For $0<t\le1$ put $\Theta(t)=t\,(2+\ln\frac1t)$, and $\Theta(0)=0$, $\Theta(t)=1+t$ for $t>1$.
+
+\begin{thm}\label{thm:comm}
+For every model, every $N$, every $A\subset\Lambda$ and every eigenstate,
+\[
+\abs{S_A(n)-\Sref_A(n)}\le 2\sum_j\Theta(s_j)=2\sum_j s_j\Big(2+\ln\frac1{s_j}\Big).
+\]
+\end{thm}
+
+\begin{proof}
+\phantomsection\label{def:Gamma}The eigenvalues of $G$ are $\pm\frac12$, so $\Gamma=\frac12+G$ is a projection. Put $\ell(t)=-t\ln t$. Then $h(t)=\ell(t)+\ell(1-t)$, and by~\eqref{eq:S}
+\[
+S_A(n)=\tfrac12\sum_{\Gamma'\in\{\Gamma,1-\Gamma\}}\tr\ell(P\Gamma'P),\qquad
+\Sref_A(n)=\tfrac12\sum_{\Gamma'\in\{\Gamma,1-\Gamma\}}\tr\ell(Q\Gamma'Q),
+\]
+with $Q=W^\dagger PW$ as before; the second formula holds because $Q\,\Gamma\,Q=W^\dagger P(\frac12+D)PW$. Let $\varphi(t)=t(1-\ln t)$ for $t\le1$ and $\varphi(t)=1$ for $t>1$. This function is concave and nondecreasing on $[0,\infty)$ with $\varphi(0)=0$, and so is $\Theta(t)=\varphi(t)+t$. Let $X,Y$ be Hermitian with spectrum in $[0,1]$. Since $X\le Y+(X-Y)_+$, the eigenvalues of $X$ are bounded by those of the right side, and Rotfel'd's inequality~\cite{Rot67} gives
+\[
+\tr\varphi(X)\le\tr\varphi\big(Y+(X-Y)_+\big)\le\tr\varphi(Y)+\tr\varphi\big((X-Y)_+\big).
+\]
+The same holds with $X$ and $Y$ exchanged, so $\abs{\tr\varphi(X)-\tr\varphi(Y)}\le\tr\varphi(\abs{X-Y})$. As $\ell(t)=\varphi(t)-t$ on $[0,1]$, this gives $\abs{\tr\ell(X)-\tr\ell(Y)}\le\tr\Theta(\abs{X-Y})$. Now take $X=P\Gamma'P$, $Y=Q\Gamma'Q$ and $E=P-Q$. Then
+\[
+X-Y=E\,\Gamma'P+Q\,\Gamma'E .
+\]
+Rotfel'd's inequality holds for the singular values of any two matrices~\cite{Tho76}: $\tr\Theta(\abs{B+C})\le\tr\Theta(\abs B)+\tr\Theta(\abs C)$. The singular values of $E\Gamma'P$ and of $Q\Gamma'E$ are at most those of $E$. So $\abs{\tr\ell(P\Gamma'P)-\tr\ell(Q\Gamma'Q)}\le2\tr\Theta(\abs E)$. Sum over the two choices of $\Gamma'$ and take half. Finally $E=W^\dagger[W,P]$ has the singular values $s_j$.
+\end{proof}
+
+Let $\partial A$ \phantomsection\label{def:bdry}be the set of sites of $A$ which have a neighbour outside $A$, where neighbours differ by at most one in each coordinate.
+
+\begin{thm}\label{thm:rate}
+Let $U$ be a model.
+\begin{enumerate}
+\item[(a)] If $U$ is real analytic on $\T^d$, there is a constant $C$, depending only on $U$, such that $\abs{S_A(n)-\Sref_A(n)}\le C\abs{\partial A}$ for every $N$, every $A$ and every eigenstate.
+\item[(b)] If $d=1$, $U$ has finitely many jumps and is twice continuously differentiable between them up to the end points, and $A$ is an interval of $L<N$ sites, then $\abs{S_A(n)-\Sref_A(n)}\le C\,(1+\ln L)$ for every $N$ and every eigenstate.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+By Theorem~\ref{thm:comm} we have to bound $\tr\Theta(\abs{[P,W]})$. We use two facts. First, $u\mapsto\Theta(\sqrt u)$ is concave, so by Jensen's inequality $\tr\Theta(\abs X)\le\sum_i\Theta(\norm{Xe_i})$, where the $e_i$ are the coordinate vectors. Second, $\Theta(t)\le C_0\,t\,(1+\ln_+\frac1t)$ for bounded $t$, where $\ln_+=\max\{\ln,0\}$.
+
+(a) By Poisson summation $w(z)$ is a sum of Fourier coefficients of $U$ over the class of $z$ modulo $N$, up to phases. So $\norm{w(z)}_2\le C_1e^{-c\abs z}$, with $\abs z$ the distance to the origin on the torus and constants independent of $N$. The column of $[P,W]$ at a site $y$ has the entries $(1_A(x)-1_A(y))\,w(x-y)$. If $\delta$ is the distance from $y$ to the nearest site on the other side of $A$, the norm of the column is at most $C_2e^{-c\delta/2}$. Each site carries $2r$ columns, and the number of sites $y$ with a given $\delta$ is at most $2\abs{\partial A}(2\delta+1)^d$, because a shortest path from $y$ to the other side passes through $\partial A$. Since $\sum_\delta(2\delta+1)^d(1+\delta)\,e^{-c\delta/2}$ is finite, the claim follows.
+
+(b) \phantomsection\label{def:jumps}Let $\vartheta_1,\dots,\vartheta_m$ be the jump points, $J_j$ the jumps, and let $\mathrm{saw}(t)=\frac12-\frac t{2\pi}$ for $0<t\le2\pi$, continued periodically. Then $U(k)=\sum_jJ_j\,\mathrm{saw}(k-\vartheta_j)+U_1(k)$ with $U_1$ continuous, after changing $U_1$ at the jump points, and twice continuously differentiable between them. Accordingly $W=\sum_jJ_j\otimes W_j+W'+W_0$, where $W_j$ and $W'$ multiply by $\mathrm{saw}(k-\vartheta_j)$ and by $U_1(k)$, and the rank and norm of $W_0$ are bounded independently of $N$; it accounts for momenta which fall on a jump. By Rotfel'd's inequality we may treat the terms one at a time, and $W_0$ contributes a constant.
+
+The Fourier coefficients of $U_1$ are $O(z^{-2})$, and so is the kernel of $W'$ on the ring. Hence the column of $[P,W']$ at distance $\delta$ from the other side has norm $O(\delta^{-3/2})$. There are at most four sites for each $\delta$, and $\sum_\delta\delta^{-3/2}(1+\ln\delta)$ is finite. So this term is bounded.
+
+\phantomsection\label{def:kzero}For the other terms let $\xi=e^{2\pi i/N}$ and let $k_0$ be the first momentum larger than $\vartheta_j$. Summing over the momenta $k_0+2\pi a/N$, $0\le a<N$, shows that the kernel of $W_j$ is $e^{ik_0z}/\big(N(1-\xi^z)\big)$ for $z\not\equiv0$. We may take $A=\{0,\dots,L-1\}$. One of the two off-diagonal blocks of $[P,W_j]$ is then, up to unitary diagonal factors,
+\[
+M_{xy}=\frac1{N(1-\xi^{x-y})},\qquad x\in A,\ y\notin A,
+\]
+and the other is $M^\dagger$ up to the same factors and a sign. $M$ is a block of a circulant matrix with eigenvalues in $[-\frac12,\frac12]$, so $\norm M\le\frac12$. With $a_x=\xi^x$ and $b_y=\xi^y$ we have
+\[
+a_x\,M_{xy}-M_{xy}\,b_y=-\frac{b_y}N ,
+\]
+a matrix of rank one. The $a_x$ lie on an arc of the unit circle and the $b_y$ on a disjoint arc. Beckermann and Townsend~\cite[Theorem~2.1]{BT17} bound the singular values of such a matrix: $\sigma_{1+k}(M)\le Z_k\,\sigma_1(M)$, where $Z_k$ is the Zolotarev number of the two arcs. A M\"obius transformation maps the arcs to two real intervals and changes neither $Z_k$ nor the cross-ratio of the end points, which is $\gamma=\sin^2(\pi L/N)/\sin^2(\pi/N)\le L^2$. By~\cite[Corollaries~3.2 and~4.2]{BT17}, $Z_k\le4\exp\big(-\pi^2k/\ln(16\gamma)\big)$. So $\sigma_{1+k}(M)\le2e^{-ck}$ with $c=\pi^2/\ln(16L^2)$, and summing gives $\sum_k\Theta(\sigma_{1+k}(M))\le C_3\,(1+1/c)$. Finally $\norm{J_j}\le2$ and $\Theta(2t)\le2\Theta(t)$, so the term with $J_j\otimes W_j$ is at most $8r\sum_k\Theta(\sigma_{1+k}(M))$.
+\end{proof}
+
+Both orders are attained. If all $n_{k\alpha}$ vanish, the state of the reference model is empty and $\Sref_A=0$, so the difference is the entropy of the ground state of the model. For the two XY chains away from criticality it is a nonzero constant. For the critical Ising chain it is the ground state entropy of an interval, which grows like $\frac16\ln L$~\cite{VLRK03}. Figure~\ref{fig:arealaw} shows both; on the critical chain each doubling of $L$ adds $0.1155$, and $\frac16\ln2=0.11552$. So for two models with analytic $U$, eigenstates of the two with the same occupation numbers share not only the part of the entropy which grows like the volume, but everything which grows faster than the boundary. When $U$ can be reached from the identity by a quasi-local evolution, an area law for the change of entropy along it is known~\cite{VMV13}; part~(a) does not ask for this.
+
+\begin{figure}[htb]
+\centering
+\fig{0.98}{arealaw}
+\caption{The orders in Theorem~\ref{thm:rate}, for an interval in a ring of twice its length. Left: the difference in the ground state, constant away from criticality and logarithmic at it. Right: the average of the difference over $100$ to $12$ random eigenstates, fewer for longer chains. It is much smaller than the largest one.}
+\label{fig:arealaw}
+\end{figure}
+
+\FloatBarrier
+\subsection{Almost every eigenstate}
+\phantomsection\label{def:typ}The bounds of Theorem~\ref{thm:rate} are attained by special states. In a typical eigenstate of a chain with analytic $U$ far more is true: the difference between the two entropies goes to zero.
+
+\begin{thm}\label{thm:typ}
+Let $d=1$, let $U$ be real analytic, and let $A$ be an interval of $L<N$ sites, where $L$ may depend on $N$ in any way. Then the average over all $2^{rN}$ eigenstates satisfies
+\[
+\E\,\abs{S_A(n)-\Sref_A(n)}\longrightarrow0\qquad(N\to\infty).
+\]
+\end{thm}
+
+So for almost every eigenstate the entropy of an interval is that of the reference chain with the same occupation numbers, up to $o(1)$. Any limit law of the fluctuations of $\Sref_A$ on a scale bounded below is then also the limit law for $S_A$. Table~\ref{tab:typ} shows the rate seen in samples.
+
+\begin{table}[htb]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+$L=N/2$ & $16$ & $32$ & $64$ & $128$\\
+\midrule
+XY, $h_z=\frac12$ & $0.0447\pm0.0507$ & $0.0232\pm0.0262$ & $0.0143\pm0.0165$ & $0.0072\pm0.0085$\\
+XY, $h_z=2$ & $0.0126\pm0.0110$ & $0.0066\pm0.0059$ & $0.0035\pm0.0031$ & $0.0016\pm0.0014$\\
+critical Ising & $0.197\pm0.151$ & $0.189\pm0.149$ & $0.182\pm0.149$ & $0.173\pm0.148$\\
+\bottomrule
+\end{tabular}
+\caption{Mean and standard deviation of $S_A-\Sref_A$ over $2000$, $1200$, $600$ and $200$ random eigenstates. Away from criticality both roughly halve when $L$ doubles. The critical chain is not covered by Theorem~\ref{thm:typ}.}\label{tab:typ}
+\end{table}
+
+The proof takes three steps. Put $X=PGP$ and $Y=QGQ$, so that $S_A-\Sref_A=\frac12(\tr g(X)-\tr g(Y))$ with $g(t)=h(\frac12+t)-\ln2$, as in the proof of Theorem~\ref{thm:state}. Let $E=P-Q$.
+
+\emph{Step 1: moments are enough.} For Hermitian matrices there is a function $\zeta_{X,Y}$, the spectral shift, with $\tr\varphi(X)-\tr\varphi(Y)=\int\varphi'\,\zeta_{X,Y}$, and by Combes, Hislop and Nakamura~\cite{CHN01} its $L^2$ norm is at most $\sum_js_j(X-Y)^{1/2}$. Here $X-Y=E\,GP+QG\,E$. By Rotfel'd's inequality and then Jensen's, applied column by column as in the proof of Theorem~\ref{thm:rate},
+\[
+\sum_js_j(X-Y)^{1/2}\le2\sum_js_j(E)^{1/2}\le2\sum_i\norm{[P,W]e_i}^{1/2}\le C,
+\]
+since the columns decay exponentially away from the two ends of the interval. The function $g$ is even and $g'$ is square integrable on $(-\frac12,\frac12)$. Given $\epsilon>0$ take an even polynomial $p_\epsilon$ with $p_\epsilon(0)=0$ and $\int_{-1/2}^{1/2}\abs{g'-p_\epsilon'}^2\le\epsilon^2$. Then $\tr g(X)-\tr g(Y)$ and $\tr p_\epsilon(X)-\tr p_\epsilon(Y)$ differ by at most $C\epsilon$, in every eigenstate. So it is enough that $\E\abs{\Delta_m}\to0$ for each even $m$, where $\Delta_m=\tr X^m-\tr Y^m$.
+
+\emph{Step 2: $\Delta_m$ concentrates.} Writing $X^m-Y^m=\sum_{j<m}X^j(X-Y)Y^{m-1-j}$ shows that $\Delta_m$ is a sum of finitely many terms $\tr(ER)$, where $R$ is a word in $G$, $P$ and $Q$ with $m$ letters $G$ and at most $m+2$ letters $P$ and $Q$. The matrix elements of $E$ are absolutely summable, uniformly in $N$. So it is enough that the variance of $\langle x\lvert R\rvert y\rangle$ goes to zero uniformly. Let $\ket q$ be the plane wave of momentum $q\in K$. For every such word
+\begin{equation}\label{eq:flat}
+\max_q\norm{\langle q\rvert R\,y\rangle}\le(C\ln N)^{m+2}\,N^{-1/2}.
+\end{equation}
+Indeed this holds for the empty word. The letter $G$ multiplies $\langle q\rvert v\rangle$ by a matrix of norm $\frac12$, up to the unitary $U(q)$. The letter $P$ replaces it by $\sum_{q'}\chi(q'-q)\langle q'\rvert v\rangle$, where
+\phantomsection\label{def:chi}\[
+\chi(s)=\frac1N\sum_{x\in A}e^{isx},\qquad\sum_{s}\abs{\chi(s)}\le C\ln N,
+\]
+the sum being over $s\in\frac{2\pi}N\Z$ modulo $2\pi$, and $Q$ does the same with unitary matrices on both sides. Now change one occupation number $n_{q\alpha}$. This changes $G$ at the two momenta $q$ and $-q$ only, by matrices of bounded norm. The change of $\langle x\rvert R\lvert y\rangle$ is then a sum over the letters $G$ of products $\langle x\rvert R_1'\lvert\pm q\rangle M\langle\pm q\rvert R_2\,y\rangle$, with $R_2$ evaluated before the change and $R_1'$ after it. By~\eqref{eq:flat} the first factor is at most $(C\ln N)^{m+2}N^{-1/2}$, and $\sum_q\norm{\langle\pm q\rvert R_2y\rangle}^2\le1$. So the squares of the changes add up to $O((\ln N)^{2m+4}/N)$, and the inequality of Efron and Stein~\cite{ES81} bounds the variance by half their average.
+
+\emph{Step 3: $\E\,\Delta_m\to0$.} \phantomsection\label{def:wa}For $a\le2r$ and a momentum $\mu$ let $w_a(\mu)=U(\mu)^\dagger e_a$, and $R_a(\mu)=w_a(\mu)w_a(\mu)^\dagger$. With $\delta_{q\alpha}=\frac12-n_{q\alpha}$, equation~\eqref{eq:G} reads
+\[
+G=\sum_{q\in K}\sum_{\alpha\le r}\delta_{q\alpha}\Big(\ket q\bra q\otimes R_\alpha(q)-\ket{-q}\bra{-q}\otimes R_{\alpha+r}(-q)\Big).
+\]
+The $\delta_{q\alpha}$ are independent and symmetric, so their odd cumulants vanish, and $\bra\mu P\ket{\mu'}=\chi(\mu'-\mu)$. Expanding $\E\tr X^m=\E\tr(GP)^m$ by cumulants gives a sum over the partitions $\pi$ of $\Z/m$ into blocks of even size. A block $B$ carries one variable $\delta_{q\alpha}$, and each position $i\in B$ chooses the first term, with $\mu_i=q$ and $a_i=\alpha$, or the second, with $\mu_i=-q$, $a_i=\alpha+r$ and a minus sign. The product is, up to that sign and the cumulants,
+\[
+\prod_{i\in\Z/m}\chi(s_i)\;\tr\prod_{i}R_{a_i}(\mu_i),\qquad s_i=\mu_{i+1}-\mu_i\in(-\pi,\pi].
+\]
+Call a choice \emph{mixed} if some block uses both terms. The expectation $\E\tr Y^m$ is the same sum with $U=1$. There $\tr\prod_iR_{a_i}$ vanishes unless all $a_i$ are equal, so no mixed choice contributes.
+
+\emph{Mixed choices.} The $a_i$ are not all equal, so $a_j\ne a_{j+1}$ for some $j$, and then $\abs{\tr\prod R_{a_i}(\mu_i)}\le\abs{\langle w_{a_j}(\mu_j)\rvert w_{a_{j+1}}(\mu_{j+1})\rangle}\le C\abs{s_j}$. Since $\abs{\chi(s)s}\le\pi/N$, the term is at most $(C/N)\prod_{i\ne j}\abs{\chi(s_i)}$. The $s_i$, as linear forms in the momenta of the blocks, have full rank $\abs\pi$: a mixed block gives $2q$, and the cycle joins all blocks. As $\sum_is_i=0$, the forms with $i\ne j$ have the same rank. Summing over $\abs\pi$ independent ones, and bounding the other factors by $1$, gives $O((\ln N)^{\abs\pi}/N)$.
+
+\emph{Unmixed choices.} In a block which uses the second term replace $q$ by $-q$; the sign is $(-1)^{\abs B}=1$. So each block carries a momentum $\mu_B$ and an index $a_B\le2r$, and these choices add up to
+\phantomsection\label{def:Fpi}\[
+\sum_{\mu}\prod_i\chi(s_i)\,F_\pi(\mu),\qquad F_\pi(\mu)=\sum_{a}\tr\prod_{i\in\Z/m}R_{a_{B(i)}}(\mu_{B(i)}),
+\]
+where $B(i)$ is the block of $i$. For $U=1$ the function $F_\pi$ equals $2r$. Let $\Gamma_\pi$ be the graph on the blocks with the $m$ edges $i:B(i)\to B(i+1)$, and call a pair of edges $j\ne k$ \emph{good} if $\Gamma_\pi$ stays connected without them.
+
+\begin{lem}\label{lem:loop}
+$\abs{F_\pi(\mu)-2r}\le C\sum\abs{s_js_k}$, the sum over the good pairs, with $C$ depending on $m$ and $U$.
+\end{lem}
+
+Given the lemma, $\abs{\chi(s_j)s_j\,\chi(s_k)s_k}\le\pi^2/N^2$, and what is left of the graph has a spanning tree. Summing the momentum of its root freely and the others along the edges of the tree gives at most $N(C\ln N)^{\abs\pi-1}$. So the unmixed choices contribute to $\E\Delta_m$ at most $C'(\ln N)^{\abs\pi-1}/N$. This proves Theorem~\ref{thm:typ}.\qed
+
+\begin{proof}[Proof of Lemma~\ref{lem:loop}]
+Induction on $m$. Call $\pi$ \emph{prime} if no interval of $\Z/m$, other than the empty one and the whole, is a union of blocks. If $\pi$ is prime, every pair of edges is good: without the edges $j$ and $k$ the closed walk falls into two paths, and if no block met both, each would be an interval which is a union of blocks. Also
+\[
+F_\pi(\mu)=\sum_a\prod_i\langle w_{a_{B(i)}}(\mu_{B(i)})\rvert w_{a_{B(i+1)}}(\mu_{B(i+1)})\rangle .
+\]
+If $a$ is not constant, at least two factors join different indices, and they are at most $C\abs{s_j}$ and $C\abs{s_k}$. Let $a$ be constant, and suppose first that all $\abs{s_i}<\pi/m$, so that $\sum_is_i=0$ as real numbers. Each factor is $1+x_i$ with $x_i=\omega(\mu_{B(i)})\,s_i+O(s_i^2)$ and $\omega(\nu)=\langle w_a(\nu)\rvert\partial_\nu w_a(\nu)\rangle$, and $\prod(1+x_i)=1+\sum x_i+O\big(\sum_{j\ne k}\abs{s_js_k}\big)$. Now $\sum_i\omega(\mu_{B(i)})s_i=\sum_i\big(\omega(\mu_{B(i)})-\omega(\mu_{B(1)})\big)s_i$, the bracket is at most $C\sum_{k<i}\abs{s_k}$, and $s_i^2\le\abs{s_i}\sum_{k\ne i}\abs{s_k}$. So the product is $1+O(\sum_{j\ne k}\abs{s_js_k})$. If some $\abs{s_i}\ge\pi/m$, then at least two of the $\abs{s_i}$ are bounded below, because $\sum s_i$ is a multiple of $2\pi$, and there is nothing to prove. This settles prime $\pi$.
+
+Otherwise let $I$ be a smallest nonempty proper interval which is a union of blocks, and $J$ the rest. \phantomsection\label{def:MI}Put $M_I=\sum_a\prod_{i\in I}R_{a_{B(i)}}(\mu_{B(i)})$, the product in order, and $M_J$ in the same way. Then
+\[
+F_\pi=\tr M_IM_J=\tr M_I+\tr M_J-2r+\tr\,(M_I-1)(M_J-1).
+\]
+At equal momenta $M_I=M_J=1$, since $R_aR_b=0$ for $a\ne b$. Call an edge inner to $I$ if both its ends are positions of $I$. So $\norm{M_I-1}\le C\sum\abs{s_e}$ over the inner edges of $I$, and likewise for $J$. The graph of the inner edges of $I$ has no bridge: a bridge would cut the walk into a beginning and an end without a common block, and the beginning would be a smaller interval of the same kind. Hence an inner edge $e$ of $I$ and an inner edge $f$ of $J$ form a good pair: without $e$ the blocks of $I$ stay connected, and the two pieces of $J$ are each joined to them by one of the two edges between $I$ and $J$. This takes care of the last trace.
+
+Next, $\tr M_I=F_{\pi_I}$, where $\pi_I$ lives on the cycle obtained by closing $I$ with one new edge $c$. It is prime by the choice of $I$, so $\abs{F_{\pi_I}-2r}\le C\sum_{j\ne k}\abs{s_js_k}$ over its edges. A pair of inner edges is good in $\Gamma_\pi$, where $c$ is replaced by the way through $J$. For the pair $j,c$ note that there are two paths of inner edges with no common edge between the ends of $c$, by Menger's theorem, so $\abs{s_c}$ is at most the sum of $\abs{s_i}$ over a path which avoids $j$. This gives only good pairs.
+
+Finally $\tr M_J=F_{\pi_J}$, with the closing edge $v$, and by induction $\abs{F_{\pi_J}-2r}\le C\sum\abs{s_js_k}$ over the good pairs of $\pi_J$. Pairs of inner edges of $J$ are good in $\Gamma_\pi$. In a pair $j,v$ replace $\abs{s_v}$ by the sum of the $\abs{s_i}$ along the two edges between $I$ and $J$ and a path through $I$. Each of the resulting pairs is good in $\Gamma_\pi$, because $J$ without $j$ is connected and $I$ stays connected and attached to it.
+\end{proof}
+
+\begin{rem}\label{rem:rate}
+The second moments show what rate to expect. For the XY chain on $N=2L$ sites, with $A$ an interval of $L$ sites and antiperiodic momenta,
+\[
+\E\big[\tr X^2-\tr Y^2\big]=-\frac1{2N^2}\sum_{k\in K}\frac{\sin^2\theta_k}{\sin^2k}
+\]
+exactly: in Step 3 the unmixed terms cancel and the mixed ones are $\abs{\chi(2k)}^2\sin^2\theta_k$ with $\abs{\chi(2k)}=1/(N\abs{\sin k})$. The summand is $\gamma^2/\big((h_z-\cos k)^2+\gamma^2\sin^2k\big)$, so away from criticality the right side is of exact order $1/L$. The mean of $S_A-\Sref_A$ is not a fixed multiple of the same sum: over eight choices of $\gamma$ and $h_z$, samples at $L=48$ give ratios between $0.55$ and $0.80$.
+\end{rem}
+
+\FloatBarrier
+\subsection{Fluctuations}
+The fraction of eigenstates far from the average is small by Theorem~\ref{thm:universal}. How large are the typical deviations? For hopping chains the standard deviation is at most a multiple of $\sqrt V$~\cite{VHBR17}, as Lemma~\ref{lem:conc} also shows. Numerical studies of excited states had found the entropy density below the thermal one~\cite{SS14} and examined which eigenstates are typical~\cite{LY15}. Exact enumeration up to $38$ sites indicated that this is the true order, with $\operatorname{Var}S_A\approx0.020\,V$ for an interval of half the chain~\cite[Figure~2]{VHBR17}. We prove the order, show that the limit law is Gaussian, and show that it does not depend on the model.
+
+Let \phantomsection\label{def:Omega}$\Omega\subset[0,1)^d$, regarded as a subset of the torus, have a boundary of measure zero and volume $\abs\Omega\in(0,1)$, and \phantomsection\label{def:AN}let $A_N=\{x\in\Lambda:\ x/N\in\Omega\}$, with representatives $x\in\{0,\dots,N-1\}^d$.
+
+\begin{thm}\label{thm:clt}
+There is a number \phantomsection\label{def:sigma}$\sigma^2(\Omega)\in(0,\tfrac14\ln^22]$ such that for every model, over uniformly random eigenstates,
+\[
+\frac{\operatorname{Var}S_{A_N}}{rV}\longrightarrow\sigma^2(\Omega),\qquad\frac{S_{A_N}-\E\,S_{A_N}}{\sqrt{rV}}\longrightarrow\mathcal N\big(0,\sigma^2(\Omega)\big)
+\]
+in distribution, as $N\to\infty$.
+\end{thm}
+
+For random Gaussian states the variance does not grow: it tends to the constant $\frac12(f+f^2+\ln(1-f))$, $f=\abs A/V\le\frac12$~\cite{BHK21}. Fluctuations of order $\sqrt V$ are a mark of translation invariance.
+
+The proof has three ingredients. All three concern a function of the $rV$ independent fair bits $n_{k\alpha}$, and for such a function $F$ the inequality of Efron and Stein~\cite{ES81} reads $\operatorname{Var}F\le\frac14\sum_{b}\E\abs{\Delta_bF}^2$, where $\Delta_b$ is the change when the bit $b$ goes from $0$ to $1$.
+
+The first ingredient compares two cut-offs. \phantomsection\label{def:Dplus}Let $D_+$ be a diagonal matrix with entries in $[0,1]$, in a fixed orthonormal basis, whose entries depend on the bits as follows: each bit $b$ owns a set of at most two basis vectors, the sets are disjoint, and the owned entries are $b$ or $1-b$. \phantomsection\label{def:iota}Let $\iota_b$ be the inclusion of the span of the set owned by $b$.
+
+\begin{lem}\label{lem:swap}
+Let $p$ be a polynomial with $p(0)=0$, and let $0\le M,M'\le1$. Then
+\[
+\operatorname{Var}\Big(\tr p\big(M^{1/2}D_+M^{1/2}\big)-\tr p\big(M'^{1/2}D_+M'^{1/2}\big)\Big)\le C_p\,\norm{M-M'}_2^2,
+\]
+where $C_p$ depends only on $p$.
+\end{lem}
+
+\begin{proof}
+We have $\tr(M^{1/2}D_+M^{1/2})^m=\tr(MD_+)^m$. Changing the bit $b$ changes $D_+$ only on the range of $\iota_b$. Writing $D_+$ along the segment from one value of the bit to the other and differentiating, $\Delta_b\tr(MD_+)^m$ is the integral of $m\tr\big[\iota_b^\dagger(MD_t)^{m-1}M\iota_b\,\Xi\big]$, $0\le t\le1$, where $\Xi$ is a diagonal matrix of order at most two with entries $\pm1$ and $D_t$ is $D_+$ with the owned entries interpolated. Now $D_t=D_++c\,\iota_b\Xi\iota_b^\dagger$ with $\abs c\le1$, where $D_+$ is the matrix of the configuration at hand. Expanding, the integrand becomes a polynomial in $c$, $\Xi$ and the small matrices
+\[
+M_i=\iota_b^\dagger M(D_+M)^i\iota_b,\qquad i<\deg p,
+\]
+all of norm at most one. A polynomial is Lipschitz on bounded sets, so
+\[
+\abs{\Delta_b\big(\tr p(\cdot M)-\tr p(\cdot M')\big)}\le C\sum_{i<\deg p}\norm{M_i-M_i'}.
+\]
+Finally $M(D_+M)^i-M'(D_+M')^i=\sum_{j=0}^i(MD_+)^j(M-M')(D_+M')^{i-j}$, so that $\norm{M_i-M'_i}\le\sum_{l\le i}\norm{(M-M')(D_+M')^{l}\iota_b}_2$. The ranges of the $\iota_b$ are orthogonal, hence $\sum_b\norm{X\iota_b}_2^2\le\norm X_2^2$, and $\norm{(M-M')(D_+M')^l}_2\le\norm{M-M'}_2$. Square, sum over $b$ and apply the inequality of Efron and Stein.
+\end{proof}
+
+The second ingredient is a sign. Take one orbital and the reference model, $F(n)=\tr h(C_A(n))$, and put $a_k=P_A\ket k$, where $\ket k$ is the normalised plane wave, so that $C_A(n)=\sum_kn_k\,a_ka_k^\dagger$.
+
+\begin{lem}\label{lem:sign}
+Let $k\ne k'$, let $f=\abs A/V$ and $\varkappa=\abs{a_k^\dagger a_{k'}}$. Then the mixed difference satisfies, for all values of the other bits,
+\[
+\Delta_k\Delta_{k'}F\le-\frac{\varkappa^3}{2f+\varkappa}.
+\]
+\end{lem}
+
+\begin{proof}
+Let $n_k=s$ and $n_{k'}=t$ run through $[0,1]$, and put $Y=2C_A-1$, so that $\norm Y\le1$. We may replace $C_A$ by $\epsilon+(1-2\epsilon)C_A$ and let $\epsilon\to0$ at the end; so let $\norm Y<1$. Since $h'(x)=-2\,\mathrm{artanh}(2x-1)=-\int_{-1}^1\frac{y}{1-\lambda y}\,d\lambda$ with $y=2x-1$, differentiating twice gives
+\begin{equation}\label{eq:sign}
+\frac{\partial^2F}{\partial s\,\partial t}=-2\int_{-1}^{1}\abs{a_k^\dagger(1-\lambda Y)^{-1}a_{k'}}^2\,d\lambda .
+\end{equation}
+The integrand is non-negative. (This is the statement that $\mathrm{artanh}$ is operator monotone.) Now $(1-\lambda Y)^{-1}=1+\lambda Y(1-\lambda Y)^{-1}$ and $\norm{a_k}^2=\norm{a_{k'}}^2=f$, so
+\[
+\abs{a_k^\dagger(1-\lambda Y)^{-1}a_{k'}}\ge\varkappa-\frac{f\abs\lambda}{1-\abs\lambda}\ge\frac\varkappa2\qquad\text{for }\abs\lambda\le\delta=\frac{\varkappa}{2f+\varkappa}.
+\]
+Hence the left side of~\eqref{eq:sign} is at most $-\delta\varkappa^2$ on the whole square, and $\Delta_k\Delta_{k'}F$ is its integral over the square.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:clt}]
+\emph{Polynomials are enough.} Given $\epsilon>0$, there is a polynomial $p$ with $p(0)=0$ and $p(t)=p(1-t)$ such that $\int_0^1\abs{h'-p'}\le\epsilon$, because $h'$ is integrable. Put $\varphi=h-p$. Changing one bit changes a reduced correlation matrix by at most two terms of rank one, one positive and one negative. By interlacing, as in the proof of Lemma~\ref{lem:conc}, each changes $\tr\varphi$ by at most $\int\abs{\varphi'}\le\epsilon$. So $\operatorname{Var}\big(\frac12\tr_{PAR}\varphi(\frac12+PGP)\big)\le rV\epsilon^2/4$, and the same holds for the reference model.
+
+\emph{The model does not matter.} Let $D_+=\frac12+D$. It is diagonal in the momentum basis with entries in $\{0,1\}$, the bit $n_{k\alpha}$ owning the two coordinates $(k,\alpha)$ and $(-k,\alpha+r)$. By~\eqref{eq:G}, on the range of $P$ and with the projection $M=WPW^\dagger$,
+\[
+\tr p\big(\tfrac12+PGP\big)=\tr p\big(MD_+M\big),
+\]
+while for the reference model the same holds with $M'=P$. By Lemma~\ref{lem:swap}, and since $\norm{M-P}_2=\norm{[W,P]}_2$,
+\begin{multline*}
+\operatorname{Var}\Big(\tfrac12\tr_{PAR}\,p\big(\tfrac12+PGP\big)\\
+-\tfrac12\tr_{PAR}\,p\big(\tfrac12+PDP\big)\Big)\le C_p'\,r\abs A\,\varepsilon_A^2=o(V)
+\end{multline*}
+by Lemma~\ref{lem:eps}. With the previous step, $\operatorname{Var}(S_A-\Sref_A)=o(V)$. So it suffices to prove the theorem for $\Sref_A$, which by~\eqref{eq:ref} is a sum of $r$ independent copies of the function $F$ of Lemma~\ref{lem:sign}.
+
+\emph{A smooth cut-off.} Let $\psi$ be a trigonometric polynomial on the torus with $0\le\psi\le1$, close to $1_\Omega$ in $L^2$ (a Fej\'er mean), and let $M'$ be multiplication by $\psi(x/N)^2$. By Lemma~\ref{lem:swap}, now with $D_+=\sum_kn_k\ket k\bra k$ and $M=P_A$,
+\begin{multline*}
+\frac1V\operatorname{Var}\Big(\tr p(P_AD_+P_A)-\tr p\big(M'^{1/2}D_+M'^{1/2}\big)\Big)\\
+\le C_p\,\frac1V\sum_{x\in\Lambda}\Big(1_\Omega(x/N)-\psi(x/N)^2\Big)^2,
+\end{multline*}
+and the right side tends to $C_p\int(1_\Omega-\psi^2)^2$, which is as small as we wish. In the momentum basis $M'^{1/2}$ has entries $\hat\psi(m-m')$, which vanish unless $m-m'$ is bounded. Hence $\tr p(M'^{1/2}D_+M'^{1/2})=\sum_{k\in K}y_k$, where $y_k=\bra k p(M'^{1/2}D_+M'^{1/2})\ket k$ depends only on the bits at a bounded distance from $k$, and is the same function of them for every $k$ and every large $N$. It is therefore a bounded, stationary, finitely dependent field on a discrete torus. The variance of its sum, divided by $V$, is a fixed finite sum of covariances, independent of $N$ for large $N$, and the sum is asymptotically normal~\cite{BR89}.
+
+\emph{Conclusion.} For every $\epsilon>0$ we have written $F=F_1+F_2$, where $F_1/\sqrt V$ has, after centring, a Gaussian limit with a variance $v_\epsilon$ and $\operatorname{Var}F_2\le\epsilon^2V$ for large $N$. So $\operatorname{Var}F/V$ has a limit $\sigma^2=\lim_{\epsilon\to0}v_\epsilon$, and $(F-\E F)/\sqrt V$ tends to $\mathcal N(0,\sigma^2)$. Nothing here refers to the model, and $\sigma^2$ depends on $\Omega$ only. The upper bound on $\sigma^2$ follows from the Efron--Stein inequality with $\abs{\Delta_bF}\le\ln2$.
+
+\emph{Positivity.} The set $\Omega$ is neither null nor full, so it has a Fourier coefficient $\hat1_\Omega(m_0)\ne0$ with $m_0\ne0$. For $k'=k+2\pi m_0/N$ we get $\varkappa\to\abs{\hat1_\Omega(m_0)}$, and there are $V$ such pairs. By orthogonality of the Walsh functions, $\operatorname{Var}F$ is at least the sum of the squares of its coefficients of degree two, and the coefficient of the pair $k,k'$ is $\frac14\E\,\Delta_k\Delta_{k'}F$. Lemma~\ref{lem:sign} gives $\operatorname{Var}F\ge V\big(\varkappa^3/(4(2f+\varkappa))\big)^2$.
+\end{proof}
+
+Three remarks. First, the middle step compares the two entropies state by state in mean square: $\E(S_A-\Sref_A-\E[S_A-\Sref_A])^2=o(V)$ in every dimension and for critical models too, where Theorem~\ref{thm:typ} does not apply. Second, the pairs of momenta are not a small part of the variance. For an interval of half the chain they carry all but one per cent of it already at $V=10$, by exact enumeration of the $2^{10}$ eigenstates. Third, replacing the resolvents in~\eqref{eq:sign} by $1$ makes the coefficient of a pair equal to $-\varkappa^2$, and for an interval of fraction $f\le\frac12$ the squares then add up to $V(f^3/3-f^4/2)$. The first term is the variance which~\cite{VHBR17} found for a small subsystem. At $f=\frac12$ sampling gives $\sigma^2\approx0.0198$ (Figure~\ref{fig:variance}), in agreement with~\cite{VHBR17}.
+
+The same holds for R\'enyi entropies. \phantomsection\label{def:order}Let $\mathsf a>0$, $\mathsf a\ne1$, and let $h_{\mathsf a}(p)=\ln\big(p^{\mathsf a}+(1-p)^{\mathsf a}\big)/(1-\mathsf a)$, so that the R\'enyi entropy of order $\mathsf a$ of an eigenstate is $\frac12\tr_{PAR}h_{\mathsf a}(\frac12+PGP)$.
+
+\begin{cor}\label{cor:renyi}
+Under the hypotheses of Theorem~\ref{thm:clt}, with $S_A$ replaced by the R\'enyi entropy of order $\mathsf a$, the variance divided by $rV$ has a limit $\sigma^2_{\mathsf a}(\Omega)\le\frac14\ln^22$ which does not depend on the model, and the centred entropy divided by $\sqrt{rV}$ tends to $\mathcal N(0,\sigma^2_{\mathsf a}(\Omega))$. If $\mathsf a<1$ then $\sigma^2_{\mathsf a}(\Omega)>0$.
+\end{cor}
+
+\begin{proof}
+The function $h_{\mathsf a}$ is symmetric about $\frac12$, vanishes at $0$, increases to $\ln2$ on $[0,\frac12]$ and has an integrable derivative. Apart from Lemma~\ref{lem:sign}, the proof of Theorem~\ref{thm:clt} uses nothing else about $h$.
+
+Let $\mathsf a<1$ and $f(y)=-\frac{d}{dy}h_{\mathsf a}\big(\frac{1+y}2\big)$ on $(-1,1)$. With $w=(1+y)/(1-y)$,
+\[
+f(y)=\frac{\mathsf a}{2(1-\mathsf a)}\,\frac{(w+1)\big(1-w^{\mathsf a-1}\big)}{w^{\mathsf a}+1}.
+\]
+The map $y\mapsto w$ preserves the upper half plane, on which $w^{\mathsf a}+1$ has no zero, so $f$ extends analytically to it. Its imaginary part has the boundary values $0$ for $w>0$ and, for $w=-r<0$,
+\[
+\frac{\mathsf a\sin(\pi\mathsf a)\,r^{\mathsf a-1}(1-r)^2}{2(1-\mathsf a)\,\abs{w^{\mathsf a}+1}^2}\ge0 .
+\]
+It is also non-negative near $w=0$ and near infinity, where $f$ grows more slowly than $\abs w^{-1}$ and $\abs w$. By the Phragm\'en--Lindel\"of principle $\operatorname{Im}f\ge0$ on the upper half plane, so $f$ is operator monotone on $(-1,1)$ by L\"owner's theorem. Since $f$ is odd, $f(y)=\int_{[-1,1]}\frac{y}{1-\lambda y}\,d\mu(\lambda)$ with a finite positive measure $\mu$~\cite[Section~V.4]{Bha97}. The boundary values are positive for $\abs y>1$, so $\mu$ gives positive mass to every interval $[-\delta,\delta]$. Now~\eqref{eq:sign} reads
+\[
+\frac{\partial^2F}{\partial s\,\partial t}=-4\int_{[-1,1]}\abs{a_k^\dagger(1-\lambda Y)^{-1}a_{k'}}^2\,d\mu(\lambda),
+\]
+and the argument of Lemma~\ref{lem:sign} gives $\Delta_k\Delta_{k'}F\le-\varkappa^2\mu([-\delta,\delta])$.
+\end{proof}
+
+For the von Neumann entropy $\mu$ is half of the Lebesgue measure. Above order $1$ the sign is lost: for $\mathsf a=1.5$, $2$, $5$ and $20$ some mixed differences are positive already at $V=10$, while for $\mathsf a=0.1$, $0.5$ and $0.9$ none is (exact enumeration). The variance seen there is still of order $V$.
+
+\subsection{Thermal states and generalised Gibbs ensembles}
+The eigenstates which describe a system at finite temperature, or after a quench, have occupation probabilities which vary with momentum. Let \phantomsection\label{def:pk}$p_\alpha:\T^d\to[0,1]$, $\alpha\le r$, be Riemann integrable and let the $n_{k\alpha}$ be independent with $\mathbb P(n_{k\alpha}=1)=p_\alpha(k)$. For $p_\alpha=(1+e^{\beta\omega_\alpha})^{-1}$ with continuous $\omega_\alpha$ this is the Boltzmann distribution on eigenstates. Let $F$ be the entropy of the one-orbital reference model, and let \phantomsection\label{def:sq}$s_\Omega(q)$ and $\sigma^2_\Omega(q)$ be the limits of $\E F/V$ and $\operatorname{Var}F/V$ when every occupation number equals $1$ with probability $q$.
+
+\begin{thm}\label{thm:gge}
+These limits exist and are continuous in $q$. For every model,
+\begin{gather*}
+\frac{\E\,S_{A_N}}V\to\sum_{\alpha=1}^r\int_{\T^d}s_\Omega\big(p_\alpha(k)\big)\frac{dk}{(2\pi)^d},\\
+\frac{\operatorname{Var}S_{A_N}}V\to\Sigma^2=\sum_{\alpha=1}^r\int_{\T^d}\sigma^2_\Omega\big(p_\alpha(k)\big)\frac{dk}{(2\pi)^d},
+\end{gather*}
+and $(S_{A_N}-\E S_{A_N})/\sqrt V$ tends to $\mathcal N(0,\Sigma^2)$. Moreover $s_\Omega(q)\le\abs\Omega\,h(q)$, and $\Sigma^2>0$ if some $p_\alpha$ lies in $(0,1)$ on a set of positive measure.
+\end{thm}
+
+\begin{proof}
+By Theorem~\ref{thm:state} and Lemma~\ref{lem:eps} the difference $S_A-\Sref_A$ is $o(V)$ in every state, which settles the mean. The inequality of Efron and Stein for independent bits which are $1$ with probabilities $q_b$ reads $\operatorname{Var}F\le\sum_bq_b(1-q_b)\,\E\abs{\Delta_bF}^2$, and $q_b(1-q_b)\le\frac14$. So Lemma~\ref{lem:swap} and the bound $\operatorname{Var}(S_A-\Sref_A)=o(V)$ hold as before. It remains to treat one orbital with probability $p(k)$.
+
+We approximate as in the proof of Theorem~\ref{thm:clt}. Replacing $h$ by the polynomial $h_\epsilon$ with $\int_0^1\abs{h'-h_\epsilon'}\le\epsilon$ changes the mean by at most $\epsilon\abs A$ and the variance of the difference by at most $V\epsilon^2/4$. Replacing $P_A$ by multiplication by $\psi(x/N)^2$ changes $\tr h_\epsilon$ in every state by at most $C\sum_x\abs{1_\Omega(x/N)-\psi(x/N)^2}$, and the variance of the change is controlled by Lemma~\ref{lem:swap}. All these errors are uniform in the probabilities. What is left is $\sum_ky_k$, where $y_k$ depends on the bits at the momenta $k+2\pi m/N$ with $\abs m\le R$. Its mean and the sum $\sum_m\operatorname{Cov}(y_k,y_{k+m})$ are polynomials in the probabilities at these momenta. At a point of continuity of $p$ they tend to the values $\bar y(p(k))$ and $v(p(k))$ which they take when all the probabilities are equal to $p(k)$. So the Riemann sums give $V^{-1}\sum_k\E y_k\to\int\bar y(p)$ and $V^{-1}\operatorname{Var}\sum_ky_k\to\int v(p)$, and the sum is asymptotically normal as before~\cite{BR89}. As $\epsilon\to0$ and $\psi\to1_\Omega$, the functions $\bar y$ and $v$ converge uniformly on $[0,1]$. Their limits are $s_\Omega$ and $\sigma^2_\Omega$.
+
+The bound on $s_\Omega$ is Jensen's inequality, $\E\tr h(C_A)\le\tr h(\E\,C_A)=\abs A\,h(q)$. For the positivity, the functions $(n_b-q_b)/\sqrt{q_b(1-q_b)}$ and their products are orthonormal, so $\operatorname{Var}F$ is at least the sum over the pairs of Lemma~\ref{lem:sign} of $q_b(1-q_b)\,q_{b'}(1-q_{b'})\,\big(\E\,\Delta_b\Delta_{b'}F\big)^2$. This is bounded below by a constant times $V\int\big(p(1-p)\big)^2$.
+\end{proof}
+
+The theorem says that momenta which are far apart contribute independently: after the region is smoothed, the entropy is a sum of terms each of which sees only a few neighbouring momenta. The quantity $\abs\Omega\sum_\alpha\int h(p_\alpha)$ is the Yang--Yang entropy of the region, which the quasiparticle picture of quenches uses~\cite{AC17}. The entropy of a typical eigenstate of the ensemble, for a region which is a finite fraction of the system, is at most that. For the hopping chain with single-particle energies $-\cos k$, at inverse temperature $2$ and chemical potential $0.7$, so that $p(k)=1/(1+e^{-2(\cos k+0.7)})$, and an interval of half a ring of $256$ sites, sampling gives a mean of $0.109$ and a variance of $0.0251$ per site. The two integrals, with $s_\Omega$ and $\sigma^2_\Omega$ sampled at constant filling, give $0.109$ and $0.0253$.
+
+\FloatBarrier
+\section{The curve}\label{ntsec:4}
+
+\subsection{An exact formula at finite size}
+It remains to compute the reference model with one orbital. Let the $n_k$ be independent with $\mathbb P(n_k=1)=p$; $p=\frac12$ is the average over all eigenstates. \phantomsection\label{def:E}Put $E_A=C_A(n)-p$, \phantomsection\label{def:delta}$\delta_k=n_k-p$, and \phantomsection\label{def:kappa}let $\kappa_j$ be the cumulants of $\delta_k$. For $p=\frac12$ the odd ones vanish and
+\[
+\kappa_2=\tfrac14,\ \ \kappa_4=-\tfrac18,\ \ \kappa_6=\tfrac14,\ \ \kappa_8=-\tfrac{17}{16},\ \ \kappa_{10}=\tfrac{31}{4},\ \ \kappa_{12}=-\tfrac{691}{8}.
+\]
+\phantomsection\label{def:Gpi}For a set partition $\pi$ of $\Z/n$ let $G_\pi$ be the directed graph whose vertices are the blocks of $\pi$ and which has, for each $j\in\Z/n$, an edge from the block of $j$ to the block of $j-1$. It is the cycle of length $n$ with the vertices of each block glued together (Figure~\ref{fig:gluing}).
+
+\begin{figure}[htb]
+\centering
+\fig{0.85}{gluing}
+\caption{A partition of $\Z/6$ and the graph $G_\pi$. The variable $x_j$ sits on an edge, and the constraint of Theorem~\ref{thm:finite} says that what flows into a vertex flows out of it, modulo $V$.}
+\label{fig:gluing}
+\end{figure}
+
+\begin{thm}\label{thm:finite}
+For every $V$, every $A\subset\Z/V$ and every $n\ge1$,
+\[
+\E\tr E_A^{\,n}=\sum_{\pi}\Big(\prod_{B\in\pi}\kappa_{\abs B}\Big)\,V^{\abs\pi-n}\,N_\pi(A),
+\]
+where the sum is over all partitions of $\Z/n$ and \phantomsection\label{def:Npi}$N_\pi(A)$ counts the $x\in A^n$ with $\sum_{j\in B}(x_j-x_{j+1})\equiv0 \pmod V$ for every block $B$. The same holds on $(\Z/N)^d$ with $V=N^d$ and the congruences read modulo $N$ in each coordinate.
+\end{thm}
+
+\begin{proof}
+Expanding the trace,
+\[
+\E\tr E_A^{\,n}=V^{-n}\sum_{k_1,\dots,k_n}\E[\delta_{k_1}\cdots\delta_{k_n}]\sum_{x\in A^n}\exp\Big(i\sum_jk_j(x_j-x_{j+1})\Big).
+\]
+By the formula expressing moments through cumulants, and since a joint cumulant of independent variables vanishes unless all of them are the same variable, $\E[\delta_{k_1}\cdots\delta_{k_n}]=\sum_\pi\prod_{B\in\pi}\kappa_{\abs B}1\{k_j\text{ is constant on }B\}$. For a given $\pi$ the sums over the common momenta of the blocks are independent. The sum for a block vanishes unless its constraint holds, and then it equals $V$ times a phase coming from the twist $\zeta$; since the integers $\sum_{j\in B}(x_j-x_{j+1})$ add up to zero over the blocks, the product of the phases is $1$.
+\end{proof}
+
+\subsection{The limit}
+As $V$ grows the counts become volumes. \phantomsection\label{def:Phi}For $0<f\le1$ let
+\[
+\Phi_\pi(f)=\frac1f\sum_{b}\mathrm{vol}\big\{y\in[0,f]^n:\ \partial y=b\big\},
+\]
+where $\partial y$ is the net outflow of $y$ at the vertices of $G_\pi$, the sum is over integer vectors $b$ with total zero, and the volume is measured in the $n-\abs\pi+1$ coordinates of the edges outside a spanning tree. Each term is the volume of a flow polytope; the incidence matrix is totally unimodular, so the normalisation does not depend on the tree.
+
+\begin{thm}\label{thm:limit}\phantomsection\label{def:mufm}
+Let $p=\frac12$ and let $A$ be an interval of $\lfloor fV\rfloor$ sites. As $V\to\infty$, the empirical distribution of the eigenvalues of $E_A$ converges, in probability, to a distribution $\mu_f$ on $[-\frac12,\frac12]$ which is symmetric, with
+\begin{equation}\label{eq:mu}
+\mu_{2m}(f):=\int x^{2m}\,d\mu_f=\sum_{\pi\ \mathrm{even}}\Big(\prod_{B\in\pi}\kappa_{\abs B}\Big)\Phi_\pi(f),
+\end{equation}
+the sum being over the partitions of $\Z/2m$ into blocks of even size. The entropy fraction of the interval therefore converges to
+\phantomsection\label{def:sf}\begin{equation}\label{eq:s}
+s(f)=1-\frac1{\ln2}\sum_{m\ge1}\frac{4^m\mu_{2m}(f)}{2m(2m-1)} .
+\end{equation}
+\end{thm}
+
+\begin{proof}
+The points $x$ counted by $N_\pi$ with a given net flow $\partial x=Vb$ are the lattice points of a polytope of dimension $n-\abs\pi+1$ dilated $V$ times, up to the boundary terms from $\lfloor fV\rfloor$; their number is $V^{n-\abs\pi+1}$ times the volume plus $O(V^{n-\abs\pi})$. So $V^{\abs\pi-n}N_\pi/\abs A\to\Phi_\pi(f)$, and Theorem~\ref{thm:finite} gives the convergence of $\E\tr E_A^n/\abs A$. Odd $n$ have a block of odd size, whose cumulant vanishes. The function $\tr E_A^n/\abs A$ changes by $O(1/\abs A)$ when one $n_k$ is changed, so by the bounded differences inequality it converges in probability to the same limit. A distribution on a compact set is determined by its moments. Finally $h(\frac12+x)=\ln2-\sum_{m\ge1}(2x)^{2m}/(2m(2m-1))$, uniformly on $[-\frac12,\frac12]$.
+\end{proof}
+
+By Theorem~\ref{thm:universal} the limit~\eqref{eq:s} is the entropy fraction of an interval for every model with any number of orbitals. For a box with side fractions $f_1,\dots,f_d$ in $\Z^d$ the constraints of Theorem~\ref{thm:finite} hold coordinate by coordinate, and~\eqref{eq:mu} holds with $\Phi_\pi(f)$ replaced by $\prod_i\Phi_\pi(f_i)$. Since $\Phi_\pi(1)=1$, a slab which is long in all directions but one has the value of an interval.
+
+\begin{rem}\label{rem:half}
+At $f=\frac12$ the matrix $C_A$ of an interval is the average of two projections. Split the momenta $2\pi(l+\frac12)/V$ into those with $l$ even and $l$ odd. For each half the exponentials $e^{ik\cdot x}$, $0\le x<V/2$, form an orthogonal basis of $\C^{V/2}$, so $C_A=(\Pi_0+\Pi_1)/2$, where the projection $\Pi_j$ has as rank the number of occupied momenta of parity $j$. Let $\Delta$ be the absolute value of the difference of the two ranks. At least $\Delta$ eigenvalues of $C_A$ are equal to $\frac12$. Typically $\Delta$ is of order $\sqrt V$: the weight at $\frac12$ disappears in the limit, and is visible at every size one can compute.
+\end{rem}
+
+Figures~\ref{fig:graphs} and~\ref{fig:polytope} show the objects in~\eqref{eq:mu}. Figure~\ref{fig:finitesize} shows how fast the finite-size moments approach their limit, Figure~\ref{fig:spectrum} the limit distribution, and Figure~\ref{fig:twod} the same quantities on the square lattice.
+
+\begin{figure}[htb]
+\centering
+\fig{0.98}{graphs}
+\caption{The graphs $G_\pi$ which enter $\mu_6$, up to isomorphism, with their total cumulant weight and their $\Phi$ for small $f$.}
+\label{fig:graphs}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\fig{0.9}{polytope}
+\caption{The two kinds of pairing of $\Z/4$. A non-crossing pairing forces $x_1=x_3$ and contributes the factor $1$; the crossing pairing lets $x_4=x_1-x_2+x_3$ vary and contributes the volume $\frac23$ of the cube cut by $0\le x_4\le1$.}
+\label{fig:polytope}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\fig{0.6}{finitesize}
+\caption{The fourth moment at finite size, computed from Theorem~\ref{thm:finite} for $f=\frac12$, approaches its limit $5/192$ like $V^{-2}$.}
+\label{fig:finitesize}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\fig{0.8}{spectrum}
+\caption{Eigenvalues of $C_A$ for an interval at $f=\frac12$ (histogram, $V=512$) and the arcsine law, which is the limit for a random Gaussian state at the same $f$. The two differ. The bar at $\frac12$ is explained in Remark~\ref{rem:half}.}
+\label{fig:spectrum}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\fig{0.95}{twod}
+\caption{A square lattice and a quarter of its sites. The strip has the value $0.79398$ of an interval (dashed line). The square box has a larger value, and the random Gaussian state a larger one still.}
+\label{fig:twod}
+\end{figure}
+
+\subsection{Small fraction and random Toeplitz matrices}
+Let $\gamma_{2m}$ be the $2m$-th moment of the limit distribution of the eigenvalues of $T/\sqrt n$, where $T$ is the symmetric Toeplitz matrix of order $n$ with independent standard entries~\cite{BDJ06,HM05}. 
+
+\begin{thm}\label{thm:toeplitz}
+\phantomsection\label{def:gamma}If $f<1/m$, then $\mu_{2m}(f)$ is a polynomial in $f$, and
+\[
+\mu_{2m}(f)=\gamma_{2m}\Big(\frac f4\Big)^m+O(f^{m+1}).
+\]
+Consequently the distribution of $x/\sqrt{f/4}$ under $\mu_f$ converges, as $f\to0$, to the limit distribution of random Toeplitz matrices.
+\end{thm}
+
+\begin{proof}
+The net flow through a set of vertices of $G_\pi$ is at most $f$ times half the number of edges leaving the set, which is at most $fm$. If $f<1/m$, only $b=0$ contributes, and $\Phi_\pi(f)=v_\pi f^{2m-\abs\pi}$, where $v_\pi$ is the volume of the circulations in $[0,1]^{2m}$. Blocks are even, so $\abs\pi\le m$, with equality exactly for pairings. The lowest order is therefore $f^m\kappa_2^m\sum_{\pi\ \mathrm{pairing}}v_\pi$. For a pairing the constraint of a block $\{j,j'\}$ reads $x_{j+1}-x_j=-(x_{j'+1}-x_{j'})$, so $v_\pi$ is the volume of the set of $x_1$ and $m$ differences for which all partial sums stay in $[0,1]$. This is the volume which~\cite{BDJ06,HM05} attach to $\pi$, and $\gamma_{2m}=\sum_\pi v_\pi$. The limit distribution of $T/\sqrt n$ is determined by its moments~\cite{BDJ06}.
+\end{proof}
+
+The first values are $\gamma_2,\dots,\gamma_{14}=1,\ \frac83,\ 11,\ \frac{908}{15},\ 415,\ \frac{23840}{7},\ \frac{325719}{10}$; see also~\cite{Toe26}. So for a small region the correlation matrix looks like a random Toeplitz matrix. For a random Gaussian state it looks like a Wigner matrix, whose moments are the Catalan numbers $1,2,5,\dots$. The first difference is in the fourth moment, $\frac83$ against $2$ (Figure~\ref{fig:toeplitz}), and it gives
+\[
+s_{\mathrm{Gauss}}(f)-s(f)=\frac{f^2}{18\ln2}+O(f^3).
+\]
+
+\begin{figure}[htb]
+\centering
+\fig{0.8}{toeplitz}
+\caption{The rescaled eigenvalues of $C_A-\frac12$ for $f=1/16$ (histogram), the eigenvalues of random Toeplitz matrices of order $1500$ (line), and the semicircle law.}
+\label{fig:toeplitz}
+\end{figure}
+
+\subsection{The series}
+
+\begin{thm}\label{thm:series}
+As $f\to0$,
+\[
+\ln2\,\big(1-s(f)\big)=\sum_{j=1}^{7}a_jf^j+O(f^8),
+\]
+with $a_1,\dots,a_7=\frac12,\ \frac29,\ \frac15,\ \frac{59}{210},\ \frac{65}{126},\ \frac{24683}{24255},\ \frac{12541}{10010}$.
+\end{thm}
+
+\begin{proof}
+By~\eqref{eq:s}, $\ln2(1-s)=\sum_m4^m\mu_{2m}/(2m(2m-1))$. The numbers $4^m\mu_{2m}$ are moments of a distribution on $[0,1]$, so they decrease with $m$, and the terms with $m\ge8$ add up to at most a constant times $\mu_{16}(f)=O(f^8)$. For $m\le7$ and $f<\frac17$ the moments are polynomials, by Theorem~\ref{thm:toeplitz}. Those with $m\le6$ are listed in Table~\ref{tab:mu}; of $\mu_{14}$ only the leading term $\gamma_{14}f^7/4^7$ enters.
+\end{proof}
+
+\begin{table}[htb]
+\caption{The moments $\mu_{2m}(f)$ for $f<1/m$.}
+\label{tab:mu}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{cl}
+\toprule
+$m$ & $\mu_{2m}(f)$\\
+\midrule
+$1$ & $f/4$\quad(for all $f$)\\
+$2$ & $\frac16f^2-\frac18f^3$\\
+$3$ & $\frac{11}{64}f^3-\frac38f^4+\frac14f^5$\\
+$4$ & $\frac{227}{960}f^4-\frac{81}{80}f^5+\frac{3415}{2016}f^6-\frac{17}{16}f^7$\\
+$5$ & $\frac{415}{1024}f^5-\frac{5123}{1792}f^6+\frac{123693}{14336}f^7-\frac{12925}{1008}f^8+\frac{31}{4}f^9$\\
+$6$ & $\frac{745}{896}f^6-\frac{626069}{71680}f^7+\frac{9936713}{241920}f^8-\frac{204634333}{1935360}f^9+\frac{278549713}{1900800}f^{10}-\frac{691}{8}f^{11}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a random Gaussian state the corresponding coefficients are $1/(j(j+1))$. Figures~\ref{fig:partial} and~\ref{fig:deficit} compare the series with sampled values. The coefficients $a_j$ grow (Figure~\ref{fig:coefficients}), and one should read the series as an expansion at $f=0$ only: $\mu_{2m}$ stops being the polynomial of Table~\ref{tab:mu} at $f=1/m$, and these points accumulate at $0$.
+
+\begin{figure}[htb]
+\centering
+\fig{0.8}{coefficients}
+\caption{The coefficients of Theorem~\ref{thm:series} and those of the random Gaussian state.}
+\label{fig:coefficients}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\fig{0.75}{partial}
+\caption{Partial sums of the series against sampled values.}
+\label{fig:partial}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\fig{0.75}{deficit}
+\caption{The gap between the random Gaussian curve and $s(f)$, with its leading term $f^2/(18\ln2)$.}
+\label{fig:deficit}
+\end{figure}
+
+\subsection{The variance at small fraction}
+Let \phantomsection\label{def:sigmaf}$\sigma^2(f)$ be the number $\sigma^2(\Omega)$ of Theorem~\ref{thm:clt} for $d=1$ and $\Omega=[0,f)$. The Supplemental Material of~\cite{VHBR17} expresses the variance through pairs of traces and finds its first term $f^3/3$. The bound on the remaining terms below turns the expansion into a theorem, and the volumes give the next coefficients.
+
+\begin{thm}\label{thm:varseries}
+As $f\to0$,
+\[
+\sigma^2(f)=\frac{f^3}{3}+\frac{f^4}{9}+\frac{17f^5}{150}+\frac{2179f^6}{9450}+\frac{22441f^7}{55125}-\frac{7845539f^8}{10914750}+O(f^9).
+\]
+\end{thm}
+
+\begin{proof}
+By Theorem~\ref{thm:clt} it is enough to treat the reference model with one orbital, where $S_A=\abs A\ln2+\sum_{m\ge1}c_mt_m$ with \phantomsection\label{def:cm}$c_m=-4^m/(2m(2m-1))$ and \phantomsection\label{def:tm}$t_m=\tr E_A^{2m}$. The series converges absolutely.
+
+\emph{One term.} We show that
+\begin{equation}\label{eq:onetrace}
+\operatorname{Var}t_m\le\frac{4m}{16^m}\,\E\tr\big(4E_A^2\big)^{m-1}.
+\end{equation}
+Changing one occupation number $n_k$ changes $E_A$ by $\pm v_kv_k^\dagger$, where $v_k(x)=V^{-1/2}e^{ik x}$, $x\in A$, and $\sum_kv_kv_k^\dagger$ is the identity on $A$. Let $E$ and $E'$ be the two matrices and $\Delta_kt_m$ the change of $t_m$. Since $t\mapsto t^{2m}$ is convex, $\tr E'^{2m}-\tr E^{2m}\ge2m\tr E^{2m-1}(E'-E)$, and the same holds with $E$ and $E'$ exchanged, so
+\[
+\abs{\Delta_kt_m}\le2m\big(v_k^\dagger\abs E^{2m-1}v_k+v_k^\dagger\abs{E'}^{2m-1}v_k\big).
+\]
+The eigenvalues of $E$ and $E'$ interlace and lie in $[-\frac12,\frac12]$, so $\abs{\Delta_kt_m}$ is also at most the total variation $2\cdot4^{-m}$ of $t^{2m}$ there. Multiply the two bounds, take the average, in which $E$ and $E'$ have the same law, and sum over $k$. The inequality of Efron and Stein gives $\operatorname{Var}t_m\le2m\,4^{-m}\,\E\tr\abs{E_A}^{2m-1}$, and $\abs{E_A}^{2m-1}\le\frac12E_A^{2m-2}$ gives~\eqref{eq:onetrace}.
+
+\emph{The tail.} By~\eqref{eq:onetrace} the standard deviation of $c_mt_m$ is at most $m^{-1/2}(2m-1)^{-1}\big(\E\tr(4E_A^2)^{m-1}\big)^{1/2}$. These traces decrease with $m$. By the triangle inequality for standard deviations,
+\[
+\Big(\operatorname{Var}\sum_{m\ge M}c_mt_m\Big)^{1/2}\le C\,\Big(\E\tr\big(4E_A^2\big)^{M-1}\Big)^{1/2}
+\]
+with an absolute constant $C$. For $M\ge2$ and $f<1/(M-1)$ the trace on the right, divided by $V$, tends to $f\,4^{M-1}\mu_{2M-2}(f)=O(f^M)$ by Theorems~\ref{thm:limit} and~\ref{thm:toeplitz}.
+
+\emph{Two traces.} Apply the expansion of Theorem~\ref{thm:finite} to $t_mt_{m'}$. It is a sum over the partitions into even blocks of the positions of two cycles of lengths $2m$ and $2m'$. The partitions in which no block meets both cycles add up to $\E t_m\,\E t_{m'}$. For the others the graph $G_\pi$, the two cycles glued along the blocks, is connected, and counting as in Theorem~\ref{thm:limit} gives
+\begin{multline*}
+\frac{\operatorname{Cov}(t_m,t_{m'})}{V}\longrightarrow\Upsilon_{mm'}(f):=\\ \sum_{\pi\ \mathrm{joining}}\Big(\prod_{B\in\pi}\kappa_{\abs B}\Big)\sum_b\mathrm{vol}\big\{y\in[0,f]^{2m+2m'}:\ \partial y=b\big\}.
+\end{multline*}\phantomsection\label{def:upsilon}
+If $f<1/(m+m')$ only $b=0$ contributes, and then $\Upsilon_{mm'}$ is a polynomial in $f$ whose terms have degree at least $m+m'+1$, since $\abs\pi\le m+m'$.
+
+\emph{End of the proof.} Split $S_A-\abs A\ln2$ into the terms with $m<M$ and the rest. The standard deviation of $S_A$ differs from that of the first part by at most that of the rest, and the first part has variance of order $Vf^3$. Hence
+\[
+\sigma^2(f)=\sum_{m,m'<M}c_mc_{m'}\Upsilon_{mm'}(f)+O\big(f^{(M+3)/2}\big).
+\]
+Take $M=15$. The pairs with $m+m'\ge8$ are $O(f^9)$, and the remaining volumes are computed exactly; for $m+m'=7$ only pairings reach the order $f^8$. The first two are
+\[
+\Upsilon_{11}=\frac{f^3}{12}-\frac{f^4}{8},\qquad\Upsilon_{12}=\frac{11f^4}{96}-\frac{f^5}{3}+\frac{f^6}{4},
+\]
+so that $c_1^2\Upsilon_{11}+2c_1c_2\Upsilon_{12}=f^3/3+f^4/9+O(f^5)$.
+\end{proof}
+
+With $V=256$ sites and $400\,000$ random eigenstates at $f=\frac18$, the sampled $\operatorname{Var}S_A/V$ is $0.000682\pm0.000002$, and the six terms give $0.000683$. As for Theorem~\ref{thm:series}, this is an expansion at $f=0$. At $f=\frac14$ the sampled value $0.00538$ lies between the first term, $0.00521$, and the first two, $0.00564$, and further terms do not help.
+
+\subsection{Bounds}
+The moments are rational numbers for rational $f$, also beyond the range of Table~\ref{tab:mu}; then several net flows $b$ contribute. Table~\ref{tab:at} lists them for $f=\frac14$ and $f=\frac12$.
+
+\begin{table}[htb]
+\caption{Exact moments $\mu_{2m}(f)$.}
+\label{tab:at}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{crr}
+\toprule
+$m$ & $f=1/4$ & $f=1/2$\\
+\midrule
+$1$ & $1/16$ & $1/8$\\
+$2$ & $13/1536$ & $5/192$\\
+$3$ & $3/2048$ & $3/512$\\
+$4$ & $23419/82575360$ & $881/645120$\\
+$5$ & $123349/2113929216$ & $335/1032192$\\
+$6$ & $208663171/16742319390720$ & $3190111/40874803200$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thm}\label{thm:bounds}
+$0.793595238\le s(\frac14)\le0.794332058$ and $0.536932622\le s(\frac12)\le0.540485574$.
+\end{thm}
+
+\begin{proof}
+\phantomsection\label{def:nu}Let $\nu$ be the image of $\mu_f$ under $x\mapsto 4x^2$, a distribution on $[0,1]$ with moments $\nu_m=4^m\mu_{2m}(f)$, and let $H(t)=h\big(\frac{1+\sqrt t}{2}\big)=\ln2-\sum_{m\ge1}t^m/(2m(2m-1))$. Then $s(f)\ln2=\int H\,d\nu$, and all derivatives of $H$ are negative on $[0,1)$. \phantomsection\label{def:tq}Let $t_1,\dots,t_q\in(0,1)$ be distinct. The polynomial $P$ of degree $2q-1$ which agrees with $H$ and $H'$ at these points satisfies
+\[
+H(t)-P(t)=\frac{H^{(2q)}(\xi)}{(2q)!}\prod_i(t-t_i)^2\le0,
+\]
+and the polynomial $R$ of degree $2q$ which in addition takes the value $H(1)=0$ at $t=1$ satisfies
+\[
+H(t)-R(t)=\frac{H^{(2q+1)}(\xi)}{(2q+1)!}(t-1)\prod_i(t-t_i)^2\ge0 .
+\]
+Hence $\int R\,d\nu\le s(f)\ln2\le\int P\,d\nu$, and both integrals are combinations of $\nu_1,\dots,\nu_{2q}$. The bounds hold for any choice of the points; choosing them as the points of the Gauss and Gauss--Radau quadratures of $\nu$~\cite{GW69}, computed from the moments of Table~\ref{tab:at} with $q=3$, gives the numbers stated.
+\end{proof}
+
+\begin{figure}[htb]
+\centering
+\fig{0.98}{hermite}
+\caption{The function $H$ with the two interpolating polynomials for $q=2$, and the gaps.}
+\label{fig:hermite}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\fig{0.98}{bounds}
+\caption{The bounds as the number of moments grows. Dashed: sampled estimate. Orange: the random Gaussian state. At two moments the bounds lie partly outside the frame.}
+\label{fig:bounds}
+\end{figure}
+
+Figure~\ref{fig:hermite} shows the two polynomials and Figure~\ref{fig:bounds} the bounds for $q\le3$.
+
+The exact moments also sharpen a numerical estimate of $s(f)$. The traces $\tr E_A^{2m}/\abs A$, $m\le6$, are computed from the same eigenvalues as the entropy, their averages are known from Table~\ref{tab:at} up to terms of order $V^{-2}$, and they are almost perfectly correlated with the entropy. Subtracting the best linear combination of their fluctuations (with coefficients fitted on half of the samples and used on the other half) divides the variance by more than $8\cdot10^4$. With $600$ eigenstates of a ring of $384$ sites the estimates are
+\[
+0.793984(2)\ \text{at}\ f=\tfrac14,\qquad 0.537875(4)\ \text{at}\ f=\tfrac12,
+\]
+where the figure in brackets is the standard error in the last digit (Figure~\ref{fig:control}).
+
+\begin{figure}[htb]
+\centering
+\fig{0.98}{control}
+\caption{Running estimates of $s(\frac12)$ with and without the exact moments.}
+\label{fig:control}
+\end{figure}
+
+\subsection{Strictly below the random Gaussian state}
+The random Gaussian state has $s_{\mathrm{Gauss}}(f)=1-\big(f+(1-f)\ln(1-f)\big)/(f\ln2)$ for $f\le\frac12$~\cite{BHK21,LRV20}. The first two moments of $\nu$ are enough to separate the two curves.
+
+\begin{thm}\label{thm:strict}
+For $0<f\le\frac12$ put $t=\frac83f-2f^2$ and $\beta=3/(8-6f)$. Then
+\[
+s(f)\ln2\le(1-\beta)\ln2+\beta\,H(t)<s_{\mathrm{Gauss}}(f)\ln2 .
+\]
+Consequently $s(f)<s_{\mathrm{Gauss}}(f)$ for every $f\in(0,1)$.
+\end{thm}
+
+\begin{proof}
+By Table~\ref{tab:mu}, and by continuity at $f=\frac12$, $\nu_1=4\mu_2=f$ and $\nu_2=16\mu_4=\frac83f^2-2f^3$. So $t=\nu_2/\nu_1$ and $\beta=\nu_1/t$. Let $P$ be the polynomial of degree two with $P(0)=H(0)$, $P(t)=H(t)$ and $P'(t)=H'(t)$. Then $H(u)-P(u)=H'''(\xi)\,u(u-t)^2/6\le0$ on $[0,1]$. The measure $(1-\beta)\delta_0+\beta\delta_t$ has the same first two moments as $\nu$, so $\int H\,d\nu\le\int P\,d\nu=(1-\beta)H(0)+\beta H(t)$. This is the first inequality.
+
+For the second, expand both sides in series. With $\rho=t/f=\frac83-2f$,
+\[
+\begin{gathered}
+\ln2-(1-\beta)\ln2-\beta H(t)=f\sum_{j\ge0}\frac{f^j\rho^j}{(2j+1)(2j+2)},\\
+\ln2-s_{\mathrm{Gauss}}\ln2=f\sum_{j\ge0}\frac{f^j}{(j+1)(j+2)} .
+\end{gathered}
+\]
+So we need $\sum_{j\ge0}f^jc_j>0$, where $c_j=\rho^j/((2j+1)(2j+2))-1/((j+1)(j+2))$. Here $c_0=0$ and $c_1=(1-3f)/18$. For $j\ge2$ one has $\rho\ge\frac53$ and $(5/3)^j>2(2j+1)/(j+2)$, hence $c_j>0$. This settles $f\le\frac13$. For $\frac13<f\le\frac12$ it suffices that
+\[
+p(f)=\sum_{j=1}^{7}f^{j-1}c_j
+\]
+is positive. It is a polynomial in $f$ with rational coefficients, and all its Bernstein coefficients on $[\frac13,\frac12]$ are positive. For $f>\frac12$ use $f\,s(f)=(1-f)\,s(1-f)$, which holds for both curves because the states are pure.
+\end{proof}
+
+The bound agrees with $s(f)$ up to terms of order $f^3$. At $f=\frac14$ it gives $0.7983$ against $0.8024$, and at $f=\frac12$ it gives $0.5551$ against $0.5573$.
+
+\section{The shape of the region matters}\label{sec:shape}\label{ntsec:5}
+Theorem~\ref{thm:universal} asks for a F\o lner sequence. It cannot be dropped, and regions of equal size but different shape have different values (Figure~\ref{fig:shape}).
+
+\begin{prop}\label{prop:comb}
+Let $A$ consist of every $q$-th site of a ring whose length $V$ is a multiple of $q$. For the reference chain,
+\[
+\E\,\frac{\Sref_A}{\abs A}=\E\,h\Big(\frac{X}{q}\Big),\qquad X\sim\mathrm{Binomial}(q,\tfrac12),
+\]
+at every size; for $q=2$ this is $\frac12\ln2$. For a model with $r=1$ whose $U(k)$ is the rotation determined by a unit vector $n(k)$ as for the XY chain, and for $q=2$,
+\[
+\lim_{V\to\infty}\E\,\frac{S_A}{\abs A\ln2}=\frac38+\frac1{8\ln2}\int_0^{2\pi}F(\theta_k)\frac{dk}{2\pi},
+\]
+where $\theta_k$ is the angle between $n(k)$ and $n(k+\pi)$ and
+\[
+F(\theta)=h\Big(\frac{1+\abs{\cos(\theta/2)}}{2}\Big)+h\Big(\frac{1+\abs{\sin(\theta/2)}}{2}\Big)\ \ge\ \ln 2,
+\]
+with equality only if $\sin\theta=0$. So the value exceeds $\frac12$ unless $n(k+\pi)=\pm n(k)$ for almost every $k$.
+\end{prop}
+
+\begin{proof}
+The restriction of a translation-invariant matrix with symbol $g(k)$ to the sublattice $q\Z$ is translation-invariant on that sublattice, with symbol $q^{-1}\sum_{j<q}g(k+2\pi j/q)$. For the reference chain this gives the eigenvalues $X_k/q$ of $C_A$, where $X_k$ counts the occupied momenta among $k+2\pi j/q$.
+
+For a paired chain, the symbol of $G$ is $g(k)=s^-_k+s^+_k\,n(k)\cdot\sigma$, where $\sigma$ is a pair of anticommuting Pauli matrices, and with $u_{\pm k}=\frac12-n_{\pm k}$, $s^-_k=(u_k-u_{-k})/2$ and $s^+_k=(u_k+u_{-k})/2$. Call $k$ \emph{even} if $u_k=u_{-k}$, so that $s^-_k=0$ and $s^+_k=\pm\frac12$, and \emph{odd} otherwise, so that $s^+_k=0$ and $s^-_k=\pm\frac12$. Each case has probability $\frac12$. The entropy per site of $A$ is the average over $k$ of $\frac12\tr h\big(\frac12+M_k\big)$, where $M_k=(g(k)+g(k+\pi))/2$. If $k$ and $k+\pi$ are both odd, $M_k$ is $\pm\frac12$ or $0$, each with probability one half, and the term is $0$ or $\ln2$. If exactly one is odd, the eigenvalues of $M_k$ are $0$ and $\pm\frac12$, and the term is $\frac12\ln2$. If both are even, the eigenvalues are $\pm\frac12\abs{\cos(\theta_k/2)}$ when $s^+_k=s^+_{k+\pi}$ and $\pm\frac12\abs{\sin(\theta_k/2)}$ otherwise. Adding the three cases with probabilities $\frac14,\frac12,\frac14$ gives $\frac38\ln2+\frac18F(\theta_k)$.
+
+Finally $F(\theta)=H(\cos^2\frac\theta2)+H(\sin^2\frac\theta2)$ with $H$ as in the proof of Theorem~\ref{thm:bounds}. Since $H$ is strictly concave, $t\mapsto H(t)+H(1-t)$ takes its minimum $H(0)+H(1)=\ln2$ only at the endpoints.
+\end{proof}
+
+For the XY chain at $\gamma=1$ the value is $0.51262$ at $h_z=\frac12$ and at $h_z=2$. At the critical point $h_z=1$ one has $n(k)\cdot n(k+\pi)=0$, hence $\theta_k=\pi/2$ for all $k$, and the value is
+\[
+\frac38+\frac{1}{4\ln2}\,h\Big(\frac{2+\sqrt2}{4}\Big)=0.52522\dots,
+\]
+while the reference chain gives exactly $\frac12$ (Figure~\ref{fig:comb}).
+
+\begin{figure}[htb]
+\centering
+\fig{0.98}{comb}
+\caption{Left: the reference chain on every $q$-th site. Right: on every second site the XY chains differ from it, by the integral of Proposition~\ref{prop:comb}.}
+\label{fig:comb}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\fig{0.98}{shape}
+\caption{Three regions with half of the sites of a ring, reference chain. The interval tends to $0.5379$, every second site gives $\frac12$ exactly, and a random set tends to the value $0.5573$ of a random Gaussian state.}
+\label{fig:shape}
+\end{figure}
+
+For a random set $A$ of fraction $f$ and the reference chain, the matrix $C_A=P_AF^\dagger P_\Omega FP_A$, with $F$ the discrete Fourier transform, is built from a random set $A$ of sites and the random set $\Omega$ of occupied momenta. The projections are asymptotically free~\cite{Far11,AF14}, so the limit distribution of $C_A$ is that of the compression of a free projection, and the value is the one for random Gaussian states.
+
+\begin{prop}\label{prop:box}
+Let $A$ be a cube in $(\Z/N)^d$ with side fraction $g$ and $f=g^d$. For the reference model, as $f\to0$ (Figure~\ref{fig:twod} shows $d=2$),
+\[
+\lim_{N\to\infty}\E\,\frac{\Sref_A}{\abs A}=\ln2-\frac f2-\Big(2+\big(\tfrac23\big)^d\Big)\frac{f^2}{12}+O(f^3).
+\]
+\end{prop}
+
+\begin{proof}
+Use~\eqref{eq:mu} with $\Phi_\pi(f)$ replaced by $\Phi_\pi(g)^d$, for $g<\frac12$. For $m=1$ this gives $f/4$. For $m=2$, the two non-crossing pairings have $\Phi_\pi(g)=g^2$, the crossing pairing has $\frac23g^2$, and the partition with one block has $g^3$ and weight $-\frac18$. So $\mu_4=\frac{f^2}{16}\big(2+(\frac23)^d\big)-\frac18f^3$. The terms with $m\ge3$ are $O(f^3)$ as before.
+\end{proof}
+
+A slab in $\Z^d$, which winds around the other $d-1$ directions, has the curve of the interval, because $\Phi_\pi(1)=1$. By Proposition~\ref{prop:box} a cube of the same fraction has a different one for $d\ge2$: for small $f$ its entropy is larger by $(\frac23-(\frac23)^d)f^2/12$ per site, in natural units. Both are regular regions with a definite shape. The independence of the model which is conjectured in~\cite{HVRB19} holds for each of them (Theorem~\ref{thm:universal}). What does not hold is that the common value is the same for all such shapes, as comment~(ii) under that conjecture had expected. As $d\to\infty$ the coefficient of $f^2$ of the cube tends to the value $\frac16$ of the random Gaussian state. Figure~\ref{fig:filling} shows the effect of the filling $p$: the entropy divided by $\abs A\,h(p)$ is close to, but not the same as, its value at $p=\frac12$.
+
+For a region with no shape at all the first terms can still be computed, and they are governed by one arithmetic quantity. Let the lattice $\Lambda$ be any finite abelian group of order $V$, for instance $(\Z/N)^d$, let $A\subset\Lambda$ have $fV$ elements, and let
+\phantomsection\label{def:energy}\[
+\mathcal E(A)=\#\big\{(a,b,c,d)\in A^4:\ a-b=c-d\big\}
+\]
+be the \emph{additive energy} of $A$~\cite{TV06}. Take the reference model on $\Lambda$, whose momenta are the characters of $\Lambda$.
+
+\begin{thm}\label{thm:energy}
+For every $\Lambda$ and every $A\subset\Lambda$,
+\begin{equation}\label{eq:energymean}
+\E S_A=\abs A\Big(\ln2-\frac f2-\frac{f^2}6\Big)-\frac{\mathcal E(A)}{12V^2}+O(Vf^4),
+\end{equation}
+and, for the entropy $S_{\mathsf a,A}$ of any order $\mathsf a\ge1$, where order one means the von Neumann entropy,
+\begin{equation}\label{eq:energyvar}
+\Big|\big(\operatorname{Var}S_{\mathsf a,A}\big)^{1/2}-\mathsf a\Big(\frac{\mathcal E(A)-\abs A^4/V}{2V^2}\Big)^{1/2}\Big|\le C_{\mathsf a}\sqrt{Vf^5}.
+\end{equation}
+The constants depend on the order only.
+\end{thm}
+
+The formula~\eqref{eq:energymean} for the average uses two exact traces. The bound~\eqref{eq:energyvar} on the spread needs in addition a bound on the variance of each trace.
+
+\begin{proof}
+Write $S_A=\abs A\ln2+\sum_mc_mt_m$ as in the proof of Theorem~\ref{thm:varseries}. The expansion of Theorem~\ref{thm:finite} and the bound~\eqref{eq:onetrace} hold on $\Lambda$, with its characters as the vectors $v_k$. We first count. If the graph $G_\pi$ is connected and has $n$ edges, the variables on the edges of a spanning tree are determined by the others, so $N_\pi\le\abs A^{\,n-\abs\pi+1}$, and the term of $\pi$ is at most a constant times $Vf^{\,n-\abs\pi+1}$. Blocks are even, so $\abs\pi\le n/2$.
+
+\emph{The mean.} Here $\E t_1=\abs Af/4$. In $\E t_2$ the two non-crossing pairings force $x_1=x_3$ or $x_2=x_4$, the crossing pairing counts $\mathcal E(A)$, and the partition with one block counts $\abs A^4$, which gives
+\[
+\E t_2=\frac{2\abs A^3+\mathcal E(A)}{16V^2}-\frac{\abs A^4}{8V^3}.
+\]
+The numbers $4^m\E t_m$ decrease with $m$, so the terms with $m\ge3$ add up to $O(\E t_3)=O(Vf^4)$. This is~\eqref{eq:energymean}.
+
+\emph{The variance.} For two cycles of length two the joining partitions are two pairings, each counting $\mathcal E(A)$, and one block. Hence $\operatorname{Var}t_1=(\mathcal E(A)-\abs A^4/V)/(8V^2)$. It remains to show that $S_{\mathsf a,A}+2\mathsf a\,t_1$ has variance $O(Vf^5)$.
+
+For $\mathsf a=1$: by the count, applied to two joined cycles of length $2m$, $\operatorname{Var}t_m=O(Vf^{2m+1})$, which we use for $m=2,3,4$. For $m\ge5$ the tail bound in the proof of Theorem~\ref{thm:varseries} gives a standard deviation of at most $C\big(\E\tr(4E_A^2)^4\big)^{1/2}=O(\sqrt{Vf^5})$.
+
+For $\mathsf a>1$: write $h_{\mathsf a}(\frac12+t)=\ln2-2\mathsf a t^2+R(t)$, where $R$ is even, smooth near $0$ and $O(t^4)$. There is $C_0$ such that $g(t)=C_0t^4-R(t)$ is convex on $[-\frac12,\frac12]$; for $\mathsf a<2$ note that $-h_{\mathsf a}''\to+\infty$ at the ends. Also $\abs{g'(t)}\le C\abs t^3$, because $h_{\mathsf a}'$ is bounded. Convexity gives $\abs{\Delta_k\tr g(E_A)}\le\abs{v_k^\dagger g'(E)v_k}+\abs{v_k^\dagger g'(E')v_k}$ as in the proof of~\eqref{eq:onetrace}, and $(v_k^\dagger Mv_k)^2\le\norm{v_k}^2v_k^\dagger M^2v_k$ with $\norm{v_k}^2=f$. By the inequality of Efron and Stein,
+\[
+\operatorname{Var}\tr g(E_A)\le f\,\E\tr g'(E_A)^2\le C^2f\,\E t_3=O(Vf^5).
+\]
+Finally $\tr R(E_A)=C_0t_2-\tr g(E_A)$.
+\end{proof}
+
+The bracket in~\eqref{eq:energyvar} is $V^{-1}\sum_{\chi\ne1}\abs{\sum_{x\in A}\chi(x)}^4$ divided by $2V^2$, where $\chi$ runs over the characters: the fluctuations measure the fourth moment of the Fourier transform of the region. Four cases show what this says. For an interval, $\mathcal E(A)=\frac23\abs A^3+\frac13\abs A$, and $\operatorname{Var}S_{\mathsf a,A}/V\to\mathsf a^2f^3/3+O(f^4)$ as $V\to\infty$; so the R\'enyi entropies of small intervals fluctuate on the scale $\sqrt V$ for every order above one as well, where the sign of Lemma~\ref{lem:sign} is lost. For a cube in $(\Z/N)^d$ the constant $\frac13$ becomes $\frac12(\frac23)^d$. A subgroup has the largest possible energy $\abs A^3$, and the leading term is $\mathsf a^2Vf^3(1-f)/2$; on a subgroup the eigenvalues of $C_A$ are independent binomial fractions, which confirms it. At the other end, a Sidon set of integers modulo $V$, one in which $a-b=c-d\ne0$ forces $a=c$, has $\mathcal E(A)=2\abs A^2-\abs A$; when $1\ll\abs A\ll\sqrt V$ the variance is $(1+o(1))\mathsf a^2f^2$, smaller than for an interval by a factor of order $\abs A$.
+
+The relation can be read backwards. Suppose $\operatorname{Var}S_A\ge\delta Vf^3$ and that $f/\sqrt\delta$ is small enough. Then~\eqref{eq:energyvar} gives $\mathcal E(A)\ge\delta\abs A^3$, and by the Balog--Szemer\'edi--Gowers theorem~\cite{TV06} $A$ contains a set $A'$ of at least $\abs A/Q$ elements with $\abs{A'+A'}\le Q\abs{A'}$, where $Q$ is at most a fixed multiple of a fixed power of $1/\delta$. A small region whose entropy fluctuates strongly from eigenstate to eigenstate therefore has additive structure.
+
+Table~\ref{tab:energy} compares the leading term of~\eqref{eq:energyvar} with sampled values.
+
+\begin{table}[htb]
+\caption{Sampled variance of the entropy divided by the leading term $\mathsf a^2(\mathcal E(A)-\abs A^4/V)/(2V^2)$, for an interval of $8$ sites in a ring of $V$ sites, with $200\,000$ eigenstates.}
+\label{tab:energy}
+\begin{tabular}{cccc}
+\toprule
+$f$ & $\mathsf a=1$ & $\mathsf a=2$ & $\mathsf a=5$\\
+\midrule
+$1/16$ & $1.130$ & $0.763$ & $0.255$\\
+$1/64$ & $1.030$ & $0.924$ & $0.576$\\
+$1/256$ & $1.004$ & $0.976$ & $0.838$\\
+$1/1024$ & $1.004$ & $0.997$ & $0.956$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The next term of the spread is again a statement about how often each difference occurs in $A$. Put $r(h)=\abs{A\cap(A+h)}$, so that $\mathcal E(A)=\sum_hr(h)^2$, and let
+\phantomsection\label{def:energy3}\[
+\mathcal E_3(A)=\sum_{h\in\Lambda}r(h)^3
+\]
+be the third energy of~\cite{ScSh13}.
+
+\begin{thm}\label{thm:energy2}
+For every $\Lambda$, every $A\subset\Lambda$ and every order $\mathsf a\ge1$,
+\begin{equation}\label{eq:energy3}
+\operatorname{Var}S_{\mathsf a,A}=\frac{\mathsf a^2}{2V^2}\Big(\mathcal E(A)-\frac{\abs A^4}V\Big)+\frac{\mathsf a^2(3-\mathsf a-\mathsf a^2)}{3V^3}\big(\mathcal E_3(A)+2\abs A\,\mathcal E(A)\big)+O(Vf^5),
+\end{equation}
+with constants that depend on the order only.
+\end{thm}
+
+The proof rests on an exact identity, with $M_A=2C_A-1$.
+
+\begin{lem}\label{lem:cov}
+For every $\Lambda$ and every $A\subset\Lambda$,
+\begin{equation}\label{eq:cov24}
+\operatorname{Cov}\big(\tr M_A^2,\tr M_A^4\big)=\frac{4(\mathcal E_3+2\abs A\,\mathcal E)}{V^3}-\frac{4\abs A^2(5\mathcal E+2\abs A^3)}{V^4}+\frac{16\abs A^6}{V^5}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+\phantomsection\label{def:MA}Write $M_A=\sum_\chi\epsilon_\chi P_\chi$, where the $\epsilon_\chi=2n_\chi-1$ are independent signs and $P_\chi(x,y)=V^{-1}\chi(x-y)$ for $x,y\in A$. Then $\sum_\chi P_\chi$ is the identity on $A$, $P_\chi^2=fP_\chi$, and $\tr P_aP_b=F(a\bar b)/V^2$ with $F(\xi)=\abs{\sum_{x\in A}\xi(x)}^2$. So $\tr M_A^2-\E\tr M_A^2=V^{-2}\sum_{a\ne b}\epsilon_a\epsilon_bF(a\bar b)$, and the covariance is
+\[
+V^{-2}\sum_{a\ne b}F(a\bar b)\sum_{c_1,\dots,c_4}\tr\big(P_{c_1}P_{c_2}P_{c_3}P_{c_4}\big)\,\E\big[\epsilon_a\epsilon_b\epsilon_{c_1}\epsilon_{c_2}\epsilon_{c_3}\epsilon_{c_4}\big].
+\]
+The expectation is $1$ if each character occurs an even number of times and $0$ otherwise. For $a\ne b$ it is $1$ exactly when two of the $c_i$, in distinct positions, are $a$ and $b$ and the other two are equal, say to $d$. Summing over the $12$ ordered choices of the two positions and over $d$ counts every such word once, except those with three letters $a$ and one $b$, or the reverse, which are counted three times.
+
+In $8$ of the $12$ choices the two positions are cyclically adjacent, the trace is $\tr(P_aP_bP_d^2)$ or $\tr(P_bP_aP_d^2)$, and the sum over $d$ is $f\tr P_aP_b$. In the other $4$ it is $\tr(P_aP_dP_bP_d)=\sum P_a(w,x)P_d(x,y)P_b(y,z)P_d(z,w)$, summed over $w,x,y,z\in A$. Since $\sum_dP_d(x,y)P_d(z,w)$ is $V^{-1}$ if $x-y+z-w=0$ and $0$ otherwise, the sum over $d$ is
+\[
+\frac1{V^3}\sum_{h}r(h)^2\,(a\bar b)(h)=:\frac{G(a\bar b)}{V^3},
+\]
+where $h$ is the difference $w-x$ of two sites of $A$, occurring $r(h)$ times, and $y=z-h$ and $z$ both lie in $A$, again in $r(h)$ ways. The $8$ words with three equal letters have trace $f^2\tr P_aP_b$ each and were counted twice too often. So the inner sum equals
+\[
+\frac{(8f-16f^2)\,F(a\bar b)}{V^2}+\frac{4\,G(a\bar b)}{V^3}.
+\]
+Each $\xi\ne1$ is $a\bar b$ for $V$ pairs. Parseval's identity gives $\sum_\xi F(\xi)^2=V\mathcal E$ and $\sum_\xi F(\xi)G(\xi)=V\mathcal E_3$, and the terms with $\xi=1$ are $\abs A^4$ and $\abs A^2\mathcal E$. This gives~\eqref{eq:cov24}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:energy2}]
+In the notation of the proof of Theorem~\ref{thm:energy}, write $h_{\mathsf a}(\frac12+t)=\ln2-2\mathsf a t^2+\frac43\mathsf a(\mathsf a^2+\mathsf a-3)\,t^4+R(t)$ with $R=O(t^6)$. So $S_{\mathsf a,A}=\abs A\ln2-2\mathsf a\,t_1+\frac43\mathsf a(\mathsf a^2+\mathsf a-3)\,t_2+\tr R(E_A)$, where $E_A=M_A/2$. We first show that $\operatorname{Var}\tr R(E_A)=O(Vf^7)$. For $\mathsf a=1$ this follows from the count for $3\le m\le6$ and from the tail bound for $m\ge7$. For $\mathsf a>1$ take $g(t)=C_0t^6-R(t)$ convex on $[-\frac12,\frac12]$, with $\abs{g'(t)}\le C\abs t^5$, and argue as before: $\operatorname{Var}\tr g(E_A)\le f\,\E\tr g'(E_A)^2\le C^2f\,\E t_5=O(Vf^7)$, while $\operatorname{Var}t_3=O(Vf^7)$. Since $\operatorname{Var}t_1=O(Vf^3)$ and $\operatorname{Var}t_2=O(Vf^5)$, expanding the variance of the sum gives $4\mathsf a^2\operatorname{Var}t_1-\frac{16}3\mathsf a^2(\mathsf a^2+\mathsf a-3)\operatorname{Cov}(t_1,t_2)+O(Vf^5)$. Now $\operatorname{Cov}(t_1,t_2)$ is one sixty-fourth of~\eqref{eq:cov24}, whose last two terms are $O(Vf^5)$.
+\end{proof}
+
+For an interval $\mathcal E_3(A)=\frac12\abs A^4+O(\abs A^3)$, and~\eqref{eq:energy3} with $\mathsf a=1$ gives $f^3/3+f^4/9$ per site, the first two terms of Theorem~\ref{thm:varseries}. On a subgroup the two sides of~\eqref{eq:cov24} agree with a direct computation from the independent eigenvalues, and the programs also compare it with the average over all eigenstates for random sets in small groups. The coefficient of the new term changes sign at $\mathsf a=(\sqrt{13}-1)/2$.
+
+Both terms of~\eqref{eq:energy3} depend on $A$ only through the function $r$. Two sets with the same $r$, called homometric~\cite{RoSe82}, cannot be told apart by the intensities of a diffraction experiment, and by Theorem~\ref{thm:energy2} their entropies have the same variance up to $O(Vf^5)$. This stops at higher order for other statistics: the sets $\{0,3,4,5,7,8,9,13,14\}$ and $\{0,4,5,6,9,10,11,13,14\}$ in $\Z/101$ are homometric, their averages of $\tr M_A^4$ agree, and those of $\tr M_A^6$ differ by $12/101^3$. The variances themselves need not agree: the sets $\{0,1,2,4,7\}$ and $\{0,1,3,5,6\}$ in $\Z/12$ are homometric, and their variances of $S_A$, averaged exactly over the $2^{12}$ eigenstates, differ by $7.9\times10^{-4}$. Nor does the agreement go beyond the order in Theorem~\ref{thm:energy2} for small sets in large rings.
+
+\begin{prop}\label{prop:sharp}
+\phantomsection\label{def:Aone}Let $A_1=\{0,1,3,4,5,7,9,10,12\}$ and $A_2=\{0,1,3,5,6,8,9,10,12\}$ in $\Z/V$. These sets are homometric, neither is a translate or a reflection of the other, and
+\[
+\operatorname{Var}S_{1,A_1}-\operatorname{Var}S_{1,A_2}=-\frac{1936}{45\,V^4}+O(V^{-5})\qquad(V\to\infty).
+\]
+\end{prop}
+
+\begin{proof}
+Let $A$ be either set, put $T_n=\tr M_A^n$, and \phantomsection\label{def:hone}write $h_1(\frac{1+m}2)=\ln2+c_2m^2+c_4m^4+c_6m^6+c_8m^8+R(m)$ with $R=O(m^{10})$; here $c_2=-\frac12$, $c_4=-\frac1{12}$ and $c_6=-\frac1{30}$. As in the proof of Theorem~\ref{thm:energy2}, taken one step further, $\operatorname{Var}\tr R(M_A)=O(Vf^9)$, so its covariance with $T_2$, and with the higher powers, is $O(Vf^6)$. By the count in the proof of Theorem~\ref{thm:energy}, $\operatorname{Cov}(T_{2i},T_{2j})=O(Vf^{i+j+1})$. Here $f=9/V$. Therefore
+\begin{multline*}
+\operatorname{Var}S_{1,A}=c_2^2\operatorname{Var}T_2+2c_2c_4\operatorname{Cov}(T_2,T_4)\\
++c_4^2\operatorname{Var}T_4+2c_2c_6\operatorname{Cov}(T_2,T_6)+O(V^{-5}).
+\end{multline*}
+The first two terms depend on $r$ only, by Lemma~\ref{lem:cov} and the formula for $\operatorname{Var}t_1$. In the other two, $\operatorname{Cov}(T_m,T_n)$ is a sum over the even partitions $\pi$ of the $m+n$ positions that join the two traces: a product of cumulants of a random sign, times $V^{\abs\pi-m-n}$, times the number of choices of sites in $A$ for which the differences in every block add to zero. For $V>96$ these are equations between integers, so the numbers do not depend on $V$. The program \texttt{fifth\_order\_homometric.py} counts them exactly. The coefficients of $V^{-4}$ in $\operatorname{Var}T_4$ and $\operatorname{Cov}(T_2,T_6)$ are $1713728$ and $1608930$ for $A_1$, and $1715200$ and $1609914$ for $A_2$. So the difference of the variances has leading coefficient $-1472\,c_4^2-1968\,c_2c_6=-\frac{1936}{45}$.
+\end{proof}
+
+A second program, \texttt{fifth\_order\_control.py}, compares the same sums over partitions with the average over all eigenstates in small rings. For the R\'enyi orders $\frac32$ and $2$ the same counts give the differences $-945/(16V^4)$ and $-1024/V^4$.
+
+What separates the two sets is visible in the sums. Put $s(h)=\#\{(a,b)\in A^2:a+b=h\}$. One of the pairings of two traces of fourth powers counts $\sum_hs(h)^4$, the number of choices with $x_1+x_2=x_3+x_4=x_5+x_6=x_7+x_8$. The difference counts fix $\sum_hs(h)^2=\mathcal E(A)$, but not $\sum_hs(h)^4$, which is $8697$ for $A_1$ and $8745$ for $A_2$.
+
+For an interval the same counts are polynomials in its length, and the next term follows in closed form.
+
+\begin{prop}\label{prop:interval5}
+Let $A$ be an interval of $L$ sites in $\Z/V$ with $V\ge8L$, let $\mathsf a\ge1$, and put $q=\mathsf a^2+\mathsf a-3$ and $p=2\mathsf a^4+2\mathsf a^3-8\mathsf a^2-8\mathsf a+15$. Then
+\begin{multline*}
+\frac{\operatorname{Var}S_{\mathsf a,A}}{\mathsf a^2}=\frac{2L^3+L}{6V^2}-\frac{L^4}{2V^3}-\frac{q\,(11L^4+7L^2)}{18V^3}
++\frac1{V^4}\Big(\frac{q\,(16L^5+5L^3)}9\\
++\frac{q^2(93L^5+85L^3+2L)}{270}+\frac{p\,(116L^5+100L^3+9L)}{225}\Big)+O(Vf^6),
+\end{multline*}
+with constants that depend on the order only. For the von Neumann entropy this reads
+\[
+\operatorname{Var}S_{1,A}=\frac{2L^3+L}{6V^2}+\frac{2L^4+7L^2}{18V^3}+\frac{153L^5+1475L^3+172L}{1350\,V^4}+O(Vf^6).
+\]
+\end{prop}
+
+\begin{proof}
+The expansion in the proof of Proposition~\ref{prop:sharp} holds at every order, for $\mathsf a>1$ with $g=C_0t^{10}-R$ convex as in the proof of Theorem~\ref{thm:energy2}, and its error is $O(Vf^6)$ uniformly. The coefficients are $c_2=-\mathsf a/2$, $c_4=\mathsf aq/12$ and $c_6=-\mathsf ap/90$. The terms with $T_2$ and $T_4$ are given by Lemma~\ref{lem:cov} and the formula for $\operatorname{Var}t_1$, with $\mathcal E=\frac13(2L^3+L)$ and $\mathcal E_3=\frac12(L^4+L^2)$. It remains to count, for the pairings that join the two traces, the choices of eight sites; \phantomsection\label{def:tff}let $t_{44}$ and $t_{26}$ be the totals for the two pairs of traces. Since $V\ge8L$ the equations are between integers. For one pairing they say that at each of the four vertices of a directed graph with eight edges, the sites on the incoming and on the outgoing edges have the same sum. These are integer flows with values in $[0,L-1]$. The incidence matrix of a directed graph is totally unimodular and the graph is connected, so their number is a polynomial in $L$ of degree at most $8-3=5$, by Ehrhart's theorem~\cite{BeRo15}. Six values of $L$ determine it:
+\[
+t_{44}=\tfrac{248}5L^5+\tfrac{136}3L^3+\tfrac{16}{15}L,\qquad t_{26}=\tfrac{232}5L^5+40L^3+\tfrac{18}5L.
+\]
+These are computed by \texttt{fifth\_order\_graphs.py}.
+\end{proof}
+
+As $V\to\infty$ at fixed $f$ the von Neumann formula gives $f^3/3+f^4/9+17f^5/150$ per site, the third term of Theorem~\ref{thm:varseries}, which was obtained there from volumes of polytopes. At one site, where the variance is a binomial sum, the term in $V^{-4}$ agrees with that sum computed to $60$ digits for the orders $1$, $\frac32$, $2$ and $5$.
+
+The odd and even powers of $L$ in Proposition~\ref{prop:interval5} are not an accident of the first orders.
+
+\begin{prop}\label{prop:recip}
+Let $A$ be an interval of $L$ sites in $\Z/V$, let $\mathsf a\ge1$, and let $F$ be $\E S_{\mathsf a,A}$ or $\operatorname{Var}S_{\mathsf a,A}$. For every $K\ge1$ there are polynomials $v_0,\dots,v_K$, with $v_k$ of degree at most $k+1$ and
+\[
+v_k(-L)=(-1)^{k+1}v_k(L),
+\]
+such that, for $V\ge2(K+1)L$,
+\[
+F=\sum_{k=0}^K\frac{v_k(L)}{V^k}+O(Vf^{K+1}),
+\]
+with constants that depend on $\mathsf a$ and $K$ only.
+\end{prop}
+
+\begin{proof}
+Expand $h_{\mathsf a}(\frac{1+m}2)$ to the term in $m^{2K}$. The bounds used for Theorem~\ref{thm:energy2} and Proposition~\ref{prop:interval5}, taken $K$ steps far, show that the rest changes $F$ by $O(Vf^{K+1})$. What remains is a finite sum of means or covariances of traces of powers of $M_A$, and each of these is a sum over even partitions $\pi$ of $n$ positions into $b$ blocks, of a product of cumulants times $V^{b-n}N_\pi(L)$. A term with $n-b>K$ is $O(Vf^{K+2})$. In the others the equations are between integers, and $N_\pi(L)$ counts the integer flows with values in $[0,L-1]$ on a directed graph with $b$ vertices and $n$ edges, which is connected, and at whose vertices as many edges arrive as leave. Put $d=n-b+1$, let $P$ be the polytope of flows with values in $[0,1]$, and let $i(t)$ be the number of integer points of $tP$. The vertices of $P$ are integral, $P$ has dimension $d$, and $N_\pi(L)=i(L-1)$. The flow that equals $\frac12$ on every edge lies in the relative interior of $P$. So by Ehrhart--Macdonald reciprocity~\cite[Ch.~4]{BeRo15}, $(-1)^di(-t)$ counts the integer flows with values in $[1,t-1]$. Subtracting the flow that equals $1$ on every edge turns these into the flows with values in $[0,t-2]$. Hence $i(-t)=(-1)^di(t-2)$, which is $N_\pi(-L)=(-1)^dN_\pi(L)$. The term carries $V^{-k}$ with $k=n-b=d-1$.
+\end{proof}
+
+So both expansions change sign, term by term, when $L$ and $V$ are both replaced by their negatives. Written with $f=L/V$, the term $v_k(L)/V^k$ is a combination of $f^{k+1}V$, $f^{k-1}V^{-1}$, $f^{k-3}V^{-3}$, and so on: only odd powers of $V$ occur. In particular, as series in $f$, neither the average nor the variance has a correction of order one to its extensive part. Random Gaussian states differ here: their exact average~\cite{BHK21} is $V[(\ln2-1)f-(1-f)\ln(1-f)]+\frac f2+\frac14\ln(1-f)+O(1/V)$ for $f\le\frac12$. The program \texttt{reciprocity\_check.py} tests the parity on the partitions of eight pairs of traces into at most four blocks.
+
+The same holds for a box with sides $L_1,\dots,L_d$ in $(\Z/N)^d$. The equations separate into the coordinates, so the number of choices of sites is a product of $d$ numbers for intervals, and $v_k$ is a polynomial in the sides which has the parity $(-1)^{k+1}$ in each of them, for $N\ge2(K+1)\max_jL_j$. For sides $L_j=\lambda_jN$ the term $v_k/V^k$ is then a combination of $N^d,N^{d-2},N^{d-4},\dots$: none of the terms in either expansion is proportional to the area of the box, $N^{d-1}$.
+
+\begin{figure}[htb]
+\centering
+\fig{0.75}{filling}
+\caption{The reference chain at fillings $\frac12$ and $\frac14$, each divided by the maximal entropy $h(p)$ per site.}
+\label{fig:filling}
+\end{figure}
+
+\FloatBarrier
+\subsection{Which regions fluctuate in proportion to the volume}\label{sec:flat}
+
+By Theorem~\ref{thm:clt} the variance for a region of fixed shape grows like the volume. A region can also be spread evenly over the lattice, and then its fluctuations are much smaller. In this subsection there is one orbital per site, as in the reference model, the lattice may be any finite abelian group $G$ of order $V$, and the momenta are its characters $\chi$. \phantomsection\label{def:vartheta}For $A\subset G$ let $a_\chi=P_A\ket\chi$ and
+\[
+\vartheta(A)=\max_{\chi\ne1}\frac1{\abs A}\Big|\sum_{x\in A}\chi(x)\Big|\ \in[0,1],
+\]
+the largest Fourier coefficient of $A$ relative to its size. Each momentum is occupied independently with probability $p\in(0,1)$, and $C_A=\sum_\chi n_\chi a_\chi a_\chi^\dagger$; uniformly random eigenstates are the case $p=\frac12$.
+
+\phantomsection\label{def:varrho}For $f\in(0,1]$ let $\varrho_{p,f}$ be the probability measure on $[0,1]$ for which $y(z)=f\int\frac{x}{z-x}\,d\varrho_{p,f}(x)$ is the solution of
+\begin{equation}\label{eq:manova}
+z\,y(1+y)=(p+y)(f+y)
+\end{equation}
+which vanishes at infinity. It is the law of the compression of one projection by a free one, of traces $p$ and $f$, known as the MANOVA law: a density $\sqrt{(x-\lambda_-)(\lambda_+-x)}/(2\pi fx(1-x))$ between $\lambda_\pm=\big(\sqrt{p(1-f)}\pm\sqrt{f(1-p)}\big)^2$, and atoms at $0$ and $1$ of mass $\max(0,1-p/f)$ and $\max(0,(p+f-1)/f)$.
+
+\begin{thm}\label{thm:flat}
+Let $A\subset G$ with $V\to\infty$, $\abs A/V\to f\in(0,1]$ and $\vartheta(A)\to0$, and let $h$ be absolutely continuous on $[0,1]$. Then
+\begin{enumerate}
+\item[(a)] $\tr h(C_A)/\abs A\to\int h\,d\varrho_{p,f}$ in probability;
+\item[(b)] \phantomsection\label{def:deltap}$\displaystyle\frac{\operatorname{Var}\tr h(C_A)}{V}\to p(1-p)\,\delta^2$, where $\delta=\dfrac{\partial}{\partial p}\Big(f\int h\,d\varrho_{p,f}\Big)$.
+\end{enumerate}
+\end{thm}
+
+\begin{cor}\label{cor:extensive}
+For every region, with $f=\abs A/V$, the von Neumann entropy over uniformly random eigenstates has
+\[
+\operatorname{Var}S_A\ge\frac{f^4\,\vartheta(A)^6}{288}\,V .
+\]
+Consequently, along regions with $\abs A/V\to f\in(0,1]$, $\operatorname{Var}S_A=o(V)$ if and only if $\vartheta(A)\to0$. In that case $\E S_A/\abs A\to\int h\,d\varrho_{1/2,f}$, which is the average for random Gaussian states~\cite{BHK21}.
+\end{cor}
+
+\begin{proof}
+The proof of Lemma~\ref{lem:sign} uses of the two momenta only that $\norm{a_k}^2=f$, so it applies to two characters $\chi\ne\psi$, with $\varkappa=\abs{a_\chi^\dagger a_\psi}$. Take $\psi/\chi$ to be a character at which the maximum $\vartheta(A)$ is attained, so that $\varkappa=f\vartheta$; there are at least $V/2$ such unordered pairs. A function $F$ of independent fair bits has $\operatorname{Var}F\ge\sum\big(\E\,\Delta_\chi\Delta_\psi F/4\big)^2$, the sum over unordered pairs, since these are some of its squared Walsh coefficients. So $\operatorname{Var}S_A\ge\frac V{32}\big(\varkappa^3/(2f+\varkappa)\big)^2\ge V\varkappa^6/(288f^2)$. If $\vartheta$ does not tend to $0$, the variance is therefore at least a multiple of $V$ along a subsequence. The converse is part (b): exchanging occupied and empty momenta replaces $C_A$ by $1-C_A$ and $p$ by $1-p$ and leaves $h$ unchanged, so $\int h\,d\varrho_{p,f}$ is symmetric about $p=\frac12$ and $\delta=0$ there. The average is part (a).
+\end{proof}
+
+Intervals are not of this kind, $\vartheta$ tending to $\sin(\pi f)/(\pi f)$. Examples with $\vartheta\to0$ are random sets, and the nonzero fourth powers modulo a prime $V\equiv1\pmod4$, for which Gauss sums give $\vartheta=O(V^{-1/2})$ and $f\to\frac14$. Figure~\ref{fig:flat} compares the three.
+
+The proof of the theorem rests on a count. Let $\Gamma$ be a connected directed graph with $m$ edges in which every vertex has as many edges coming in as going out, and for functions $u_e:G\to[0,1]$, one on each edge, \phantomsection\label{def:tG}let $t(\Gamma;u)$ be the average of $\prod_eu_e(x_e)$ over all flows, that is, over all $x\in G^{\text{edges}}$ with equal sums in and out at every vertex.
+
+\begin{lem}\label{lem:flows}
+There is an integer $r$, depending on $\Gamma$ only, with $\abs{t(\Gamma;\mathbf 1_A)-f^r}\le 2^m\,\vartheta(A)^2$, where $f=\abs A/V$.
+\end{lem}
+
+\begin{proof}
+If removing two edges $e,e'$ disconnects $\Gamma$, the two cross the cut in opposite directions, and a flow has $x_e=x_{e'}$. Contracting $e'$ and keeping on $e$ the weight $\mathbf 1_A^2=\mathbf 1_A$ therefore does not change $t$. Repeat until no two edges disconnect the graph, \phantomsection\label{def:redge}and call the result $\Gamma'$, with $r$ edges. Every cut of a balanced graph has even size, so $\Gamma'$ is a single vertex with loops or is $4$-edge-connected. Now write $\mathbf 1_A=f+g$ on every edge and expand:
+\[
+t(\Gamma';\mathbf 1_A)=\sum_{S}t\big(\Gamma';g\text{ on the edges of }S,\ f\text{ on the others}\big),
+\]
+the sum over all sets $S$ of edges of $\Gamma'$. The term $S=\emptyset$ is $f^r$. The graph $\Gamma'$ has no bridge, so the value of a flow on one edge is uniformly distributed over $G$, and the terms with one edge vanish because $g$ has mean zero. Let $S$ contain two edges $e,e'$. If $\Gamma'$ is a single vertex with loops the term vanishes, these values being independent. Otherwise, by the theorem of Nash-Williams and Tutte~\cite{NW61,Tu61} a $4$-edge-connected graph keeps two edge-disjoint spanning trees $T_1,T_2$ after the removal of any two edges. Put $\hat u(\chi)=V^{-1}\sum_xu(x)\chi(x)$. Fourier expansion gives $t(\Gamma';u)=\sum_k\prod_e\hat u_e\big(k_{\mathrm{head}(e)}/k_{\mathrm{tail}(e)}\big)$, the sum over all assignments $k$ of characters to the vertices which are trivial at one chosen vertex. In the term at hand $\abs{\hat g}\le f\vartheta$ on $e$ and on $e'$, and every other factor is at most $1$. Keep the factors on $T_1$ and $T_2$ and apply the inequality of Cauchy and Schwarz. Along a spanning tree the quotients run independently through all characters, so $\sum_k\prod_{e\in T_i}\abs{\hat u_e}^2=\prod_{e\in T_i}\sum_\chi\abs{\hat u_e(\chi)}^2\le1$. Hence the term is at most $f^2\vartheta^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:flat}]
+(a) Expanding the trace and then the moments of the occupations in cumulants,
+\[
+\E\tr C_A^m=\sum_\sigma c_\sigma(p)\sum_{k}\prod_{i\in\Z/m}a_{k_i}^\dagger a_{k_{i+1}},
+\]
+where $\sigma$ runs over the set partitions of $\Z/m$, $c_\sigma$ is the product over the blocks of the cumulants $\kappa_{\abs B}$ of one occupation, and $k$ runs over assignments of characters which are constant on the blocks. The inner sum is $V\,t(\Gamma_\sigma;\mathbf 1_A)$ for the graph $\Gamma_\sigma$ on the blocks with edges $i:\sigma(i)\to\sigma(i+1)$, which is balanced because it is a closed walk. By Lemma~\ref{lem:flows}, $\E\tr C_A^m/\abs A=\sum_\sigma c_\sigma(p)f^{r(\sigma)-1}+o(1)$. So the moments have limits which depend on $m$, $p$ and $f$ only, and it is enough to know them for one sequence of regions. For $f=1$ take $A=G$, where the eigenvalues of $C_A$ are the occupations. For $f<1$, random sets of density $f$ in $\Z/V$ satisfy the hypothesis of~\cite[Theorem~1.9]{Kun23} (see also~\cite{Far11}), which gives the limit $\varrho_{p,f}$ in probability; the matrices there have the order $V$, so that their moments are $f$ times ours. Changing one occupation changes $\tr C_A^m$ by at most $m$, hence $\operatorname{Var}\tr C_A^m\le m^2V$. This gives (a) for polynomials, and so for continuous $h$.
+
+(b) \phantomsection\label{def:Czero}Let $C_0$ be $C_A$ with the trivial character left empty, $a=a_1$, and $\Delta=\tr h(C_0+aa^\dagger)-\tr h(C_0)$. Multiplication by a character is unitary on the sites of $A$ and permutes the $a_\chi$, so every $\Delta_\chi\tr h(C_A)$ has the law of $\Delta$. The inequality of Efron and Stein and the first Walsh coefficients give
+\[
+p(1-p)\,(\E\Delta)^2\ \le\ \frac{\operatorname{Var}\tr h(C_A)}V\ \le\ p(1-p)\,\E\Delta^2 .
+\]
+As $\abs\Delta\le\int_0^1\abs{h'}$, it suffices to show that $\Delta$ tends in probability to a constant. Let $z>2$ be real, \phantomsection\label{def:Rz}$R=a^\dagger(C_0-z)^{-1}a$ and $\mathcal G=(C_A-z)^{-1}$. If the momentum $\chi$ is empty, $a_\chi^\dagger\mathcal Ga_\chi$ has the law of $R$; if it is occupied, that of $\phi(R)$, where $\phi(x)=x/(1+x)$. Summing over $\chi$ with the weights $1-n_\chi$ and $n_\chi$ therefore gives the exact identities
+\[
+\E R=\alpha_V:=\frac{\E\tr\big((1-C_A)\mathcal G\big)}{(1-p)V},\qquad\E\,\phi(R)=\beta_V:=\frac{\E\tr\big(C_A\mathcal G\big)}{pV}.
+\]
+Now $-1<-f_V/(z-1)\le R\le0$, with $f_V=\abs A/V$, and $\phi''\le-2$ on $(-1,0]$. Hence
+\begin{equation}\label{eq:concave}
+\operatorname{Var}R\le\phi(\E R)-\E\,\phi(R)=\phi(\alpha_V)-\beta_V,
+\end{equation}
+for every region and every finite size. By (a), $\beta_V\to-y/p$ and $\alpha_V\to\alpha=(y(z-1)-f)/((1-p)z)$, and with these values the equation $\phi(\alpha)=-y/p$ is exactly~\eqref{eq:manova}. So the right side of~\eqref{eq:concave} tends to $0$, and $R\to\alpha(z)$ in probability. The functions $R$ are analytic off $[0,1]$ and uniformly bounded on compact sets there, so the convergence holds for all such $z$, by Vitali's theorem along subsequences. Finally \phantomsection\label{def:xi}let $\xi(x)$ be the number of eigenvalues of $C_0+aa^\dagger$ above $x$ minus that of $C_0$. By interlacing $\xi\in\{0,1\}$, and
+\[
+\Delta=\int_0^1h'\xi\,dx,\qquad\ln(1+R(z))=\int_0^1\frac{\xi(x)}{x-z}\,dx .
+\]
+The second identity shows that all moments of $\xi$ converge in probability to constants, hence so does $\int g\,\xi$ for every integrable $g$, and in particular $\Delta$. Call the limit $\delta$. Since $\frac{d}{dp}\E\tr h(C_A)=V\,\E\Delta$, integrating in $p$ and using (a) shows that $\delta$, which is continuous in $p$, is the derivative of $f\int h\,d\varrho_{p,f}$.
+\end{proof}
+
+The quadratic error in Lemma~\ref{lem:flows} also gives a rate. For polynomial functions of $C_A$, such as $\tr C_A(1-C_A)$, the variance of the number of particles in $A$, it answers how small the fluctuations are.
+
+\begin{prop}\label{prop:rate}
+Let $h$ be a polynomial, $p\in(0,1)$ and $\Delta$ as in the proof above. There is $C$, depending on $h$ and $p$ only, such that for every finite abelian group and every region
+\[
+\Big|\frac{\operatorname{Var}\tr h(C_A)}{V}-p(1-p)\,(\E\Delta)^2\Big|\le C\,\vartheta(A)^2 .
+\]
+In particular $\operatorname{Var}\tr h(C_A)\le C\,\vartheta(A)^2\,V$ if $p=\frac12$ and $h(x)=h(1-x)$, and this is bounded for regions with $\vartheta(A)=O(V^{-1/2})$.
+\end{prop}
+
+\begin{proof}
+\phantomsection\label{def:Xj}For $j\ge0$ put $X_j=a^\dagger C_0^ja\in[0,1]$. As for $R$ above, $(1-p)\,\E[X_jX_l]=V^{-1}\,\E\sum_\chi(1-n_\chi)\,(a_\chi^\dagger C_A^ja_\chi)(a_\chi^\dagger C_A^la_\chi)$. Expanded as in part (a), the right side is a finite sum, with coefficients depending on $p$ only, of numbers $t(\Gamma;\mathbf 1_A)$ for graphs made of two closed walks through one vertex, with vertices identified. So Lemma~\ref{lem:flows} gives $\E X_jX_l=M_{jl}+O(\vartheta^2)$, and likewise $\E X_j=M_j+O(\vartheta^2)$, where $M_{jl}$ and $M_j$ are polynomials in $f$ which do not depend on the region. For random sets $R$ tends to a constant, hence so does each of its Taylor coefficients $X_j$ at infinity. Therefore $M_{jj}=M_j^2$ identically, and $\operatorname{Var}X_j=O(\vartheta^2)$ for every region. Expanding $(C_0+aa^\dagger)^n$ shows that $\Delta$ is a polynomial in $X_0,X_1,\dots$, so that $\operatorname{Var}\Delta=O(\vartheta^2)$ as well. Insert this into the two inequalities of part (b). If $p=\frac12$ and $h$ is symmetric, $\E\Delta=0$.
+\end{proof}
+
+The power of $\vartheta$ cannot be improved. At $p=\frac12$ one has $\tr C_A(1-C_A)=\frac14\tr(1-M^2)$ with $M=\sum_\chi(2n_\chi-1)a_\chi a_\chi^\dagger$, and therefore exactly
+\[
+\operatorname{Var}\tr C_A(1-C_A)=\frac V8\sum_{\chi\ne1}\Big|\frac1V\sum_{x\in A}\chi(x)\Big|^4 .
+\]
+For the support of a bent function on $(\Z/2)^m$ all these coefficients have the same modulus, and the right side equals $f^3(1-f)\,\vartheta^2V/8$, with $f=\abs A/V$. The program \texttt{flat\_poly\_check.py} samples this variance for two other families.
+
+\smallskip
+At the other end, the fluctuations never disappear. This needs neither a small $\vartheta(A)$ nor a large $V$.
+
+\begin{prop}\label{prop:floor}
+Let $A\subset G$ with $0<f=\abs A/V<1$, and let $p\in(0,1)$. Then
+\[
+\operatorname{Var}S_A\ge2p^2(1-p)^2\,\mathfrak b(f)^2,\qquad\phantomsection\label{def:bf}\mathfrak b(f)=f(1-f)\int_0^\infty\frac{t^2\,dt}{(1+t)^2(t+f)^2}>0 .
+\]
+In particular the variance of the entanglement entropy over uniformly random eigenstates is at least $\mathfrak b(f)^2/8$, for every region of density $f$.
+\end{prop}
+
+\begin{proof}
+Put $F=S_A$, a function of the bits $n_\chi$, and let $\Delta_\chi F$ be its change when $n_\chi$ goes from $0$ to $1$. Fix a momentum $\chi$, write $a=a_\chi$ and let $C=\sum_{\psi\ne\chi}n_\psi a_\psi a_\psi^\dagger$, so that $\norm a^2=f$ and $C+aa^\dagger\le1$. Since $h(x)=\int_0^\infty\ln\frac{(x+t)(1-x+t)}{t(1+t)}\,dt$, and since $\det(M+aa^\dagger)=\det M\,(1+a^\dagger M^{-1}a)$,
+\[
+\Delta_\chi F=\int_0^\infty\big(L_t(C)-L_t(1-aa^\dagger-C)\big)\,dt,\qquad L_t(X)=\ln\big(1+a^\dagger(X+t)^{-1}a\big).
+\]
+Here $1-aa^\dagger-C=\sum_{\psi\ne\chi}(1-n_\psi)a_\psi a_\psi^\dagger$ is the same operator with the other momenta exchanged between occupied and empty. Take $\psi\ne\chi$, put $b=a_\psi$, and let $C'$ and $D'$ be the sums for $C$ and for $1-aa^\dagger-C$ with the term $\psi$ left out. Setting $\delta_t(X)=L_t(X)-L_t(X+bb^\dagger)$, which is non-negative,
+\[
+\Delta_\psi\Delta_\chi F=-\int_0^\infty\big(\delta_t(C')+\delta_t(D')\big)\,dt .
+\]
+So every mixed difference is non-positive. To bound their sum from below, put $\mathcal G=(C+t)^{-1}$, $R=a^\dagger\mathcal Ga$ and $q_\psi=\abs{a^\dagger\mathcal Gb}$. If $n_\psi=0$ then $C'=C$, and by the Sherman--Morrison formula
+\[
+\delta_t(C')=-\ln\Big(1-\frac{q_\psi^2}{(1+R)(1+b^\dagger\mathcal Gb)}\Big)\ge\frac{q_\psi^2}{(1+f/t)^2}.
+\]
+If $n_\psi=1$ then $C'=C-bb^\dagger$, $r=b^\dagger\mathcal Gb<1$, and $L_t(C')=\ln(1+R')$ with $R'=R+q_\psi^2/(1-r)\le f/t$. Hence
+\[
+\delta_t(C')=\ln\frac{1+R'}{1+R}\ge\frac{R'-R}{1+R'}\ge\frac{q_\psi^2}{1+f/t}.
+\]
+In both cases $\delta_t(C')\ge q_\psi^2/(1+f/t)^2$. Now $\sum_\psi a_\psi a_\psi^\dagger=1$ on $\ell^2(A)$, and $C\le1$ gives $R\ge f/(1+t)$. Therefore
+\[
+\sum_{\psi\ne\chi}q_\psi^2=a^\dagger\mathcal G^2a-R^2\ge\frac{R^2}{f}-R^2\ge\frac{f(1-f)}{(1+t)^2}.
+\]
+The same holds for $D'$, with $1-aa^\dagger-C$ in place of $C$. So for every configuration
+\[
+\sum_{\psi\ne\chi}\abs{\Delta_\psi\Delta_\chi F}\ge2\,\mathfrak b(f).
+\]
+The functions $(n_\chi-p)/\sqrt{p(1-p)}$ and their products are orthonormal, so $\operatorname{Var}F\ge p^2(1-p)^2\sum(\E\,\Delta_\chi\Delta_\psi F)^2$, summed over unordered pairs. All the mixed differences have one sign, so for each $\chi$ the inequality of Cauchy and Schwarz gives $\sum_{\psi\ne\chi}(\E\,\Delta_\chi\Delta_\psi F)^2\ge4\,\mathfrak b(f)^2/(V-1)$. Sum over $\chi$ and divide by $2$.
+\end{proof}
+
+The proof uses of the momenta only that the $a_\chi$ have the same norm and that $\sum_\chi a_\chi a_\chi^\dagger=1$. It therefore applies to every quadratic Hamiltonian that conserves particle number and whose single particle eigenvectors all put the fraction $f$ of their weight on $A$. Since $S_A=S_{G\setminus A}$ in every eigenstate, the bound also holds with $\mathfrak b(1-f)$. The constant is far from sharp: $\mathfrak b(\frac12)^2/8\approx0.0016$, while for the squares in $\Z/q$, $q=43,103,223$, sampling gives a variance of about $0.11$ (program \texttt{interaction\_var.py}). The program \texttt{floor\_check.py} tests the inequality for the sum of the mixed differences.
+
+\begin{figure}[htb]
+\centering
+\fig{1}{flat}
+\caption{An interval, the fourth powers modulo $V$ and one random set, all of density about $\frac14$, for primes $V$ from $101$ to $797$; sampled eigenstates. Left: the variance of $S_A$ at filling $\frac12$. Middle: the standard deviation of the change of $S_A$ when the momentum $0$ is filled. Right: the variance per site at filling $0.3$, with the limit $p(1-p)\delta^2$ of Theorem~\ref{thm:flat}, computed for the fourth powers. The statistical error of a variance here is a few per cent.}
+\label{fig:flat}
+\end{figure}
+
+\section{An experiment}\label{sec:exp}\label{ntsec:6}
+The eigenstates in the theorems are Slater determinants or their paired analogues, which current quantum processors prepare with circuits of two-qubit rotations of depth linear in $V$~\cite{JSKSB18,Goo20} (Figure~\ref{fig:circuit}). Choose random occupation numbers, prepare $\ket n$, and measure the correlations $\langle c^\dagger_xc_y\rangle$, together with $\langle c_xc_y\rangle$ for the paired chains: the diagonal ones in the occupation basis, the others after a rotation of the pair $(x,y)$, which requires a number of settings linear in $V$. In a quantum gas microscope the correlations $\langle c^\dagger_xc_y\rangle$ are obtained from density measurements after controlled tunnelling. For a Gaussian state the entropy of any region follows from these numbers through~\eqref{eq:S}, so one set of data gives all regions at once. The R\'enyi entropy of order two can also be measured without assuming the state Gaussian, by randomised measurements~\cite{Bry19}.
+
+Four statements can be tested. First, the paired and the number-conserving chain give the same entropy for an interval, pattern by pattern (Theorem~\ref{thm:state}). Second, they give different entropies on every second site: per site, in bits, $\frac12$ against $0.525$ at the critical Ising point (Proposition~\ref{prop:comb}). Third, the interval, the alternate sites and a random set of the same size differ. For the R\'enyi entropy of order two at $f=\frac12$ the reference chain has $\frac12$ bit per site on alternate sites, about $0.470$ on an interval (from $256$ sites) and $0.457$ in the random limit. These differences are small compared with the spread between eigenstates at small size: at $V=32$ the standard deviation is $0.13$ for alternate sites and $0.07$ for an interval, so a few hundred eigenstates are needed.
+
+Fourth, the spread itself can be tested. Theorem~\ref{thm:clt} predicts a variance of order $V$, and sampling puts it at $\operatorname{Var}S_A\approx0.020\,V$ in natural units for an interval of half the chain, with the same constant for paired and number-conserving chains, and a Gaussian histogram. For Gaussian data the sample variance of $M$ eigenstates has relative error about $\sqrt{2/M}$, so $200$ eigenstates give it to ten per cent. The same limit law holds for the order two entropy, with its own constant (Corollary~\ref{cor:renyi}). Drawing each occupation number with probability $p(k)$ in place of $\frac12$ samples a thermal ensemble, for which Theorem~\ref{thm:gge} predicts both mean and variance.
+
+Figure~\ref{fig:shots} shows the effect of a finite number of runs, modelled as an independent error of standard deviation $1/(2\sqrt M)$ in each correlation measured with $M$ runs; about $10^3$ runs per setting make the bias smaller than $0.01$ for the interval and the random set.
+
+\begin{figure}[htb]
+\centering
+\fig{0.85}{circuit}
+\caption{A circuit for an eigenstate of the hopping chain with $V=8$: particles are placed, two-mode rotations G turn momentum occupations into site amplitudes, a final layer R selects the basis, and M reads out.}
+\label{fig:circuit}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\fig{0.75}{shots}
+\caption{The R\'enyi entropy of order two computed from noisy correlations, $V=32$, $\abs A=16$, average over the same $40$ eigenstates. Dashed: without noise.}
+\label{fig:shots}
+\end{figure}
+
+\section{Computing the volumes}\label{ntsec:7}
+The sum~\eqref{eq:mu} for $2m=12$ runs over the $150\,349$ even partitions of the cycle. It is reduced as follows. Partitions which differ by a rotation or a reflection of the cycle give the same term. Then only the graph $G_\pi$ up to isomorphism matters; for $m=6$ there are $471$ graphs. The volume of $\{y\in[0,K]^E:\partial y=b\}$ is computed by Lawrence's formula~\cite{Law91}: a vertex is given by a spanning tree and a choice of $0$ or $K$ on each of the other $D=E-\abs\pi+1$ edges, and for a generic cost vector $c$
+\[
+\mathrm{vol}=\frac1{D!}\sum_{\text{vertices }v}(-1)^{\#\{\text{edges outside the tree at }0\}}\frac{(c\cdot v)^D}{\prod_{e}c\cdot z_e},
+\]
+where $z_e$ is the circulation around the cycle which $e$ closes in the tree. Degenerate vertices are resolved by perturbing $b$ lexicographically. All arithmetic is rational. For $f=p/q$ only the flows $b$ which satisfy every cut condition strictly are summed, and $b$ and $-b$ are computed once.
+
+The programs are \texttt{flowvol.py} (the volumes), \texttt{run\_exact.py} (Tables~\ref{tab:mu} and~\ref{tab:at}), \texttt{series\_table.py} (Theorem~\ref{thm:series}), \texttt{certified\_bounds.py} (Theorem~\ref{thm:bounds}), \texttt{check\_identity.py} (both sides of Theorem~\ref{thm:finite} by summation over all $2^V$ eigenstates, $V\le9$), \texttt{comb\_exact.py} (Proposition~\ref{prop:comb}), \texttt{strict.py} (the polynomial of Theorem~\ref{thm:strict}), \texttt{numerics.py} and \texttt{figures.py}. The theorems do not depend on the sampling.
+
+\section{Open problems}\label{ntsec:8}
+\begin{enumerate}
+\item Among all regions of a given fraction $f$, does a random set have the largest average entropy in the reference chain? Theorem~\ref{thm:strict} shows that it beats the interval, and Proposition~\ref{prop:comb} is consistent with a positive answer. The comparison with the interval goes through two moments, which say nothing about the other regions.
+\item Is there a closed form for $s(f)$, or for the distribution $\mu_f$? Does $\mu_f$ have a density? Theorem~\ref{thm:limit} gives each moment as a sum over all partitions of volumes of polytopes, and we know no generating function for that sum.
+\item At what rate does the difference in Theorem~\ref{thm:typ} go to zero? Table~\ref{tab:typ} and Remark~\ref{rem:rate} suggest $1/L$, while the proof gives no rate. The argument uses that $U$ is smooth and that the lattice is a chain. At the critical point the samples in Table~\ref{tab:typ} do not decide whether the mean goes to zero, and we do not know the limit law of the difference there or in two dimensions.
+\item On a random set of sites, do the paired chains also have the value of random Gaussian states? The freeness theorems used above concern the Fourier transform with random sets on both sides, while for a paired chain the Fourier transform is followed by a rotation of particles into holes which depends on the momentum.
+\item Are the eigenstates of interacting integrable chains, for instance the XXZ chain, described by a universal curve of this kind? The argument here uses that the eigenstates are Gaussian.
+\item Is $\sigma^2_{\mathsf a}(\Omega)>0$ for R\'enyi orders $\mathsf a>1$ and every region? Theorem~\ref{thm:energy} gives it for small intervals and cubes, with an error term that grows with the order, and the sign in Lemma~\ref{lem:sign} is lost above order one. For the von Neumann entropy of an interval, is there a closed form for $\sigma^2(f)$? Theorem~\ref{thm:varseries} expands it at $f=0$ only, and the sum over pairs of traces converges slowly at larger $f$.
+\item For regions with square-root cancellation, $\vartheta(A)=O(V^{-1/2})$, is the variance of the entanglement entropy bounded, as for random Gaussian states? Proposition~\ref{prop:rate} shows this for polynomials in $C_A$, with constants which grow too fast with the degree to pass to the entropy; Theorem~\ref{thm:flat} gives only $o(V)$. Figure~\ref{fig:flat} suggests that the answer is yes. By Proposition~\ref{prop:floor} the variance does not tend to $0$. At $p=\frac12$ the entropy is an even function of the variables $2n_\chi-1$, so that $\operatorname{Var}S_A\le\frac1{32}\sum_{\chi\ne\psi}\E(\Delta_\chi\Delta_\psi S_A)^2$; it would therefore be enough to show that $\sum_{\psi\ne\chi}\E(\Delta_\chi\Delta_\psi S_A)^2=O(1/V)$.
+\end{enumerate}
+
+\section*{Code and data availability}
+\begingroup\raggedright
+The programs named in the text, the sampled data and the source of the figures are at \url{https://github.com/yspennstate/typical-eigenstate-entanglement-free-fermions}. The Math Brain research atlas at \url{https://yspennstate.github.io/math-brain/} is a separate, public page of the research
+program, and the repository at \url{https://github.com/yspennstate/math-brain-public} describes its method.\par\endgroup
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and uses the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}\par\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. An agent running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations and text of this paper under the author's direction. The question, the expansion through fourth order and the numerical value at $f=\frac12$ are due to Hackl, Vidmar, Rigol and Bianchi~\cite{HVRB19}, building on~\cite{VHBR17}; the moment method for Toeplitz matrices is that of~\cite{BDJ06,HM05}. Separate agents running Claude Sonnet 5.6 then checked the paper, and one of them read all of its proofs and recomputed some of its numbers. The work has not had independent peer review. The author set the research direction. The author decides on the dissemination of the work. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{AC17} V.~Alba and P.~Calabrese, Entanglement and thermodynamics after a quantum quench in integrable systems, \emph{Proc. Natl. Acad. Sci. USA} \textbf{114} (2017), 7947--7951.
+\bibitem{AF14} G.~W. Anderson and B.~Farrell, Asymptotically liberating sequences of random unitary matrices, \emph{Adv. Math.} \textbf{255} (2014), 381--413.
+\bibitem{BeRo15} M.~Beck and S.~Robins, \emph{Computing the Continuous Discretely}, 2nd ed., Undergraduate Texts in Mathematics, Springer, 2015, \href{https://doi.org/10.1007/978-1-4939-2969-6}{doi:10.1007/978-1-4939-2969-6}.
+\bibitem{Bha97} R.~Bhatia, \emph{Matrix Analysis}, Graduate Texts in Mathematics 169, Springer, 1997.
+\bibitem{BHK21} E.~Bianchi, L.~Hackl and M.~Kieburg, Page curve for fermionic Gaussian states, \emph{Phys. Rev. B} \textbf{103} (2021), L241118.
+\bibitem{BHKRV22} E.~Bianchi, L.~Hackl, M.~Kieburg, M.~Rigol and L.~Vidmar, Volume-law entanglement entropy of typical pure quantum states, \emph{PRX Quantum} \textbf{3} (2022), 030201, arXiv:2112.06959.
+\bibitem{Bry19} T.~Brydges, A.~Elben, P.~Jurcevic, B.~Vermersch, C.~Maier, B.~P. Lanyon, P.~Zoller, R.~Blatt and C.~F. Roos, Probing R\'enyi entanglement entropy via randomized measurements, \emph{Science} \textbf{364} (2019), 260--263.
+\bibitem{BR89} P.~Baldi and Y.~Rinott, On normal approximations of distributions in terms of dependency graphs, \emph{Ann. Probab.} \textbf{17} (1989), 1646--1650.
+\bibitem{BT17} B.~Beckermann and A.~Townsend, On the singular values of matrices with displacement structure, \emph{SIAM J. Matrix Anal. Appl.} \textbf{38} (2017), 1227--1248, arXiv:1609.09494.
+\bibitem{BDJ06} W.~Bryc, A.~Dembo and T.~Jiang, Spectral measure of large random Hankel, Markov and Toeplitz matrices, \emph{Ann. Probab.} \textbf{34} (2006), 1--38.
+\bibitem{Far11} B.~Farrell, Limiting empirical singular value distribution of restrictions of discrete Fourier transform matrices, \emph{J. Fourier Anal. Appl.} \textbf{17} (2011), 733--753.
+\bibitem{Goo20} Google AI Quantum and collaborators, Hartree--Fock on a superconducting qubit quantum computer, \emph{Science} \textbf{369} (2020), 1084--1089.
+\bibitem{HVRB19} L.~Hackl, L.~Vidmar, M.~Rigol and E.~Bianchi, Average eigenstate entanglement entropy of the XY chain in a transverse field and its universality for translationally invariant quadratic fermionic models, \emph{Phys. Rev. B} \textbf{99} (2019), 075123, arXiv:1812.08757.
+\bibitem{GW69} G.~H. Golub and J.~H. Welsch, Calculation of Gauss quadrature rules, \emph{Math. Comp.} \textbf{23} (1969), 221--230.
+\bibitem{HM05} C.~Hammond and S.~J. Miller, Distribution of eigenvalues for the ensemble of real symmetric Toeplitz matrices, \emph{J. Theoret. Probab.} \textbf{18} (2005), 537--566.
+\bibitem{CHN01} J.~M. Combes, P.~D. Hislop and S.~Nakamura, The $L^p$-theory of the spectral shift function, the Wegner estimate, and the integrated density of states for some random operators, \emph{Comm. Math. Phys.} \textbf{218} (2001), 113--130.
+\bibitem{ES81} B.~Efron and C.~Stein, The jackknife estimate of variance, \emph{Ann. Statist.} \textbf{9} (1981), 586--596.
+\bibitem{HW53} A.~J. Hoffman and H.~W. Wielandt, The variation of the spectrum of a normal matrix, \emph{Duke Math. J.} \textbf{20} (1953), 37--39.
+\bibitem{JR19} A.~Jafarizadeh and M.~A. Rajabpour, Bipartite entanglement entropy of the excited states of free fermions and harmonic oscillators, \emph{Phys. Rev. B} \textbf{100} (2019), 165135, arXiv:1907.09806.
+\bibitem{JSKSB18} Z.~Jiang, K.~J. Sung, K.~Kechedzhi, V.~N. Smelyanskiy and S.~Boixo, Quantum algorithms to simulate many-body physics of correlated fermions, \emph{Phys. Rev. Applied} \textbf{9} (2018), 044036.
+\bibitem{Law91} J.~Lawrence, Polytope volume computation, \emph{Math. Comp.} \textbf{57} (1991), 259--271.
+\bibitem{LRV20} P.~{\L}yd\.zba, M.~Rigol and L.~Vidmar, Eigenstate entanglement entropy in random quadratic Hamiltonians, \emph{Phys. Rev. Lett.} \textbf{125} (2020), 180604.
+\bibitem{McD89} C.~McDiarmid, On the method of bounded differences, in \emph{Surveys in Combinatorics, 1989}, Cambridge Univ. Press, 1989, 148--188.
+\bibitem{Pag93} D.~N. Page, Average entropy of a subsystem, \emph{Phys. Rev. Lett.} \textbf{71} (1993), 1291--1294.
+\bibitem{Pes03} I.~Peschel, Calculation of reduced density matrices from correlation functions, \emph{J. Phys. A} \textbf{36} (2003), L205--L208.
+\bibitem{RoSe82} J.~Rosenblatt and P.~D. Seymour, The structure of homometric sets, \emph{SIAM J. Algebraic Discrete Methods} \textbf{3} (1982), 343--350, \href{https://doi.org/10.1137/0603035}{doi:10.1137/0603035}.
+\bibitem{Rot67} S.~Yu. Rotfel'd, Remarks on the singular numbers of a sum of completely continuous operators, \emph{Funct. Anal. Appl.} \textbf{1} (1967), 252--253.
+\bibitem{ScSh13} T.~Schoen and I.~D. Shkredov, Higher moments of convolutions, \emph{J. Number Theory} \textbf{133} (2013), 1693--1737, \href{https://doi.org/10.1016/j.jnt.2012.10.010}{doi:10.1016/j.jnt.2012.10.010}.
+\bibitem{Tho76} R.~C. Thompson, Convex and concave functions of singular values of matrix sums, \emph{Pacific J. Math.} \textbf{66} (1976), 285--290.
+\bibitem{SS14} M.~Storms and R.~R.~P. Singh, Entanglement in ground and excited states of gapped free-fermion systems and their relationship with Fermi surface and thermodynamic equilibrium properties, \emph{Phys. Rev. E} \textbf{89} (2014), 012125, arXiv:1308.6257.
+\bibitem{LY15} H.-H. Lai and K.~Yang, Entanglement entropy scaling laws and eigenstate typicality in free fermion systems, \emph{Phys. Rev. B} \textbf{91} (2015), 081110, arXiv:1409.1224.
+\bibitem{TV06} T.~Tao and V.~H. Vu, \emph{Additive Combinatorics}, Cambridge Studies in Advanced Mathematics 105, Cambridge University Press, 2006.
+\bibitem{VHBR17} L.~Vidmar, L.~Hackl, E.~Bianchi and M.~Rigol, Entanglement entropy of eigenstates of quadratic fermionic Hamiltonians, \emph{Phys. Rev. Lett.} \textbf{119} (2017), 020601, arXiv:1703.02979.
+\bibitem{VMV13} K.~Van Acoleyen, M.~Mari\"en and F.~Verstraete, Entanglement rates and area laws, \emph{Phys. Rev. Lett.} \textbf{111} (2013), 170501.
+\bibitem{VLRK03} G.~Vidal, J.~I. Latorre, E.~Rico and A.~Kitaev, Entanglement in quantum critical phenomena, \emph{Phys. Rev. Lett.} \textbf{90} (2003), 227902.
+\bibitem{Toe26} Y.~Shmalo, \emph{Exact moments of random Toeplitz and Hankel matrices}, public repository, 2026, \url{https://github.com/yspennstate/toeplitz-hankel-exact-moments}, commit \texttt{f47e910f04}.
+\bibitem{Kun23} D.~Kunisky, Generic MANOVA limit theorems for products of projections, arXiv:2301.09543.
+
+\bibitem{NW61} C.~St.~J.~A.~Nash-Williams, Edge-disjoint spanning trees of finite graphs, \emph{J. London Math. Soc.} \textbf{36} (1961), 445--450.
+
+\bibitem{Tu61} W.~T.~Tutte, On the problem of decomposing a graph into $n$ connected factors, \emph{J. London Math. Soc.} \textbf{36} (1961), 221--230.
+
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+Here $A\triangle B$ is the symmetric difference of two sets, $\#$ the number of elements and ${}^\dagger$ the adjoint.
+
+\linespread{1.25}\selectfont \begin{longtable}{>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}}
+\toprule
+Symbol & Meaning & Section & Defined at\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\Lambda$, $N$, $d$, $V$, $r$ & lattice, its side, dimension, number of sites, orbitals per site & \ref{ntsec:2}, \ref{ntsec:1}, \ref{ntsec:3}, \ref{ntsec:4}, \ref{sec:shape}, \ref{sec:exp}, \ref{ntsec:7} & \hyperref[def:lattice]{p.~\pageref*{def:lattice}}\\
+$c_{x\beta}$ & annihilation operators, orbital $\beta$ at site $x$ & \ref{ntsec:2}, \ref{ntsec:3}, \ref{sec:exp} & \hyperref[def:orb]{p.~\pageref*{def:orb}}\\
+$\Psi_x$ & Nambu vector of the fermion operators on one site & \ref{ntsec:2}, \ref{ntsec:3}, \ref{sec:exp} & \hyperref[def:Psi]{p.~\pageref*{def:Psi}}\\
+$K$, $\zeta$ & momenta and their twist & \ref{ntsec:2}, \ref{ntsec:3}, \ref{ntsec:4}, \ref{ntsec:7} & \hyperref[def:K]{p.~\pageref*{def:K}}\\
+$U(k)$ & Bogoliubov transformation; a model & \ref{ntsec:2}, \ref{ntsec:1}, \ref{ntsec:3}, \ref{sec:shape}, \ref{ntsec:8} & \hyperref[def:U]{p.~\pageref*{def:U}}, \hyperref[def:model]{p.~\pageref*{def:model}}\\
+$n$, $\ket n$ & occupation numbers and eigenstate & \ref{ntsec:2}, \ref{ntsec:3}, \ref{ntsec:4}, \ref{sec:exp} & \hyperref[def:n]{p.~\pageref*{def:n}}\\
+$S_A(n)$, $G$, $P$, $h(p)$ & entropy of $A$, correlation matrix, projection, binary entropy & \ref{ntsec:2}, \ref{ntsec:1}, \ref{ntsec:3}, \ref{ntsec:4}, \ref{sec:shape}, \ref{sec:exp}, \ref{ntsec:8} & \hyperref[def:G]{p.~\pageref*{def:G}}\\
+$D$, $W$ & diagonal form of $G$ and the lattice unitary with symbol $U$ & \ref{ntsec:2}, \ref{ntsec:1}, \ref{ntsec:3} & \hyperref[def:D]{p.~\pageref*{def:D}}, \hyperref[def:W]{p.~\pageref*{def:W}}\\
+$\Sref_A$, $C_A$ & entropy and correlation matrix of the reference model & \ref{ntsec:2}, \ref{ntsec:3}, \ref{ntsec:4}, \ref{sec:shape}, \ref{ntsec:8} & \hyperref[def:tr]{p.~\pageref*{def:tr}}\\
+$w(z)$, $\rho(z)$ & kernel of $W$ and the distribution it defines & \ref{ntsec:2}, \ref{ntsec:1}, \ref{ntsec:3}, \ref{ntsec:4} & \hyperref[def:rho]{p.~\pageref*{def:rho}}\\
+$\varepsilon_A$ & the boundary quantity of the region & \ref{ntsec:3}, \ref{ntsec:2} & \hyperref[def:epsA]{p.~\pageref*{def:epsA}}\\
+$\eta$ & the truncated entropy function & \ref{ntsec:3}, \ref{ntsec:2} & \hyperref[def:eps]{p.~\pageref*{def:eps}}\\
+$E_A$, $p$ & centred correlation matrix and the filling & \ref{ntsec:4} & \hyperref[def:E]{p.~\pageref*{def:E}}\\
+$\delta_k$ & centred occupations & \ref{ntsec:4} & \hyperref[def:delta]{p.~\pageref*{def:delta}}\\
+$\kappa_j$ & cumulants of a centred occupation & \ref{ntsec:4} & \hyperref[def:kappa]{p.~\pageref*{def:kappa}}\\
+$G_\pi$, $N_\pi(A)$ & glued cycle and its count & \ref{ntsec:4}, \ref{ntsec:7} & \hyperref[def:Gpi]{p.~\pageref*{def:Gpi}}, \hyperref[def:Npi]{p.~\pageref*{def:Npi}}\\
+$\Phi_\pi(f)$, $b$, $\partial y$ & sum of flow polytope volumes, net flows & \ref{ntsec:4}, \ref{sec:shape}, \ref{ntsec:7} & \hyperref[def:Phi]{p.~\pageref*{def:Phi}}\\
+$\mu_f$, $\mu_{2m}(f)$ & the limit distribution and its moments & \ref{ntsec:4}, \ref{ntsec:1}, \ref{sec:shape}, \ref{ntsec:8} & \hyperref[def:mufm]{p.~\pageref*{def:mufm}}\\
+$s(f)$ & the entropy fraction of an interval holding the fraction $f$ & \ref{ntsec:4}, \ref{ntsec:1}, \ref{sec:shape}, \ref{ntsec:8} & \hyperref[def:sf]{p.~\pageref*{def:sf}}\\
+$\gamma_{2m}$ & moments of the random Toeplitz limit law & \ref{ntsec:4} & \hyperref[def:gamma]{p.~\pageref*{def:gamma}}\\
+$\nu$, $\nu_m$, $H$ & image of $\mu_f$ under $4x^2$, its moments, entropy of $\sqrt t$ & \ref{ntsec:4}, \ref{ntsec:3}, \ref{sec:shape} & \hyperref[def:nu]{p.~\pageref*{def:nu}}\\
+$\vartheta(A)$ & largest Fourier coefficient of $A$ over $\abs A$ & \ref{sec:shape}, \ref{ntsec:8} & \hyperref[def:vartheta]{p.~\pageref*{def:vartheta}}\\
+$\varrho_{p,f}$, $y(z)$ & MANOVA law and its moment function & \ref{sec:flat}, \ref{sec:shape} & \hyperref[def:varrho]{p.~\pageref*{def:varrho}}\\
+$\delta$ & the derivative of $f\int h\,d\varrho_{p,f}$ in the filling & \ref{sec:flat}, \ref{sec:shape} & \hyperref[def:deltap]{p.~\pageref*{def:deltap}}\\
+$t(\Gamma;u)$ & average over the flows of a graph & \ref{sec:flat}, \ref{sec:shape} & \hyperref[def:tG]{p.~\pageref*{def:tG}}\\
+$r$ & the number of edges of the reduced graph & \ref{sec:flat}, \ref{sec:shape} & \hyperref[def:redge]{p.~\pageref*{def:redge}}\\
+$R$, $\mathcal G$, $\phi$, $\alpha_V$, $\beta_V$ & resolvent entry without one momentum and the quantities of the proof of Theorem~\ref{thm:flat} & \ref{sec:flat}, \ref{sec:shape} & \hyperref[def:Rz]{p.~\pageref*{def:Rz}}\\
+$\xi(x)$ & the change in the number of eigenvalues above a level & \ref{sec:flat}, \ref{sec:shape} & \hyperref[def:xi]{p.~\pageref*{def:xi}}\\
+$X_j$, $M_j$, $M_{jl}$ & moments of the resolvent entry and their universal limits & \ref{sec:shape} & \hyperref[def:Xj]{p.~\pageref*{def:Xj}}\\
+$\mathfrak b(f)$ & constant in the lower bound for the variance of a region of density $f$ & \ref{sec:shape} & \hyperref[def:bf]{p.~\pageref*{def:bf}}\\
+$n(k)$, $\theta_k$ & unit vector of the XY chain and its angle (in Proposition~\ref{prop:comb}, the angle between $n(k)$ and $n(k+\pi)$) & \ref{ntsec:3}, \ref{ntsec:1}, \ref{sec:shape} & \hyperref[def:theta]{p.~\pageref*{def:theta}}\\
+$[P,W]$, $s_1,s_2,\dots$ & the commutator and its nonzero singular values & \ref{ntsec:3} & \hyperref[def:sj]{p.~\pageref*{def:sj}}\\
+$b_N$ & the boundary fraction of the region at a shift & \ref{ntsec:3} & \hyperref[def:bN]{p.~\pageref*{def:bN}}\\
+$\Sref_1$ & the reference entropy with one orbital & \ref{ntsec:3} & \hyperref[def:Sone]{p.~\pageref*{def:Sone}}\\
+$\vartheta_1,\dots,\vartheta_m$, $J_j$ & the jump points of the symbol and its jumps & \ref{ntsec:3} & \hyperref[def:jumps]{p.~\pageref*{def:jumps}}\\
+$k_0$ & the first momentum larger than a jump point & \ref{ntsec:3} & \hyperref[def:kzero]{p.~\pageref*{def:kzero}}\\
+$A_N$ & the lattice points of the scaled domain & \ref{ntsec:3} & \hyperref[def:AN]{p.~\pageref*{def:AN}}\\
+$M_I$ & the ordered product sum over a block of a partition & \ref{ntsec:3} & \hyperref[def:MI]{p.~\pageref*{def:MI}}\\
+$t_1,\dots,t_q$ & distinct interpolation points in one proof & \ref{ntsec:4} & \hyperref[def:tq]{p.~\pageref*{def:tq}}\\
+$M_A$ & the shifted correlation matrix as a sum of projections & \ref{sec:shape} & \hyperref[def:MA]{p.~\pageref*{def:MA}}\\
+$A_1$, $A_2$ & the two explicit regions with equal difference counts & \ref{sec:shape} & \hyperref[def:Aone]{p.~\pageref*{def:Aone}}\\
+$h_1$ & the entropy of one level as a function of its offset & \ref{sec:shape} & \hyperref[def:hone]{p.~\pageref*{def:hone}}\\
+$t_{44}$, $t_{26}$ & totals of the trace pairings in that example & \ref{sec:shape} & \hyperref[def:tff]{p.~\pageref*{def:tff}}\\
+$C_0$ & the correlation matrix with the trivial character left empty & \ref{sec:flat} & \hyperref[def:Czero]{p.~\pageref*{def:Czero}}\\
+$\tr$ & the trace of a matrix & \ref{ntsec:2} & \hyperref[def:tr]{p.~\pageref*{def:tr}}\\
+$\Theta$ & $\Theta(t)=t(2+\ln\frac1t)$ for $t\le1$ & \ref{ntsec:3} & \hyperref[def:Theta]{p.~\pageref*{def:Theta}}\\
+$\Gamma$, $\ell$ & the projection $\frac12+G$, and $\ell(t)=-t\ln t$, in one proof & \ref{ntsec:3} & \hyperref[def:Gamma]{p.~\pageref*{def:Gamma}}\\
+$\partial A$ & sites of $A$ with a neighbour outside & \ref{ntsec:3} & \hyperref[def:bdry]{p.~\pageref*{def:bdry}}\\
+$\chi(s)$ & the Fourier transform of the region at momentum $s$, divided by $N$ & \ref{ntsec:3} & \hyperref[def:chi]{p.~\pageref*{def:chi}}\\
+$w_a(\mu)$, $R_a(\mu)$ & $U(\mu)^\dagger e_a$ and the projection on it & \ref{ntsec:3} & \hyperref[def:wa]{p.~\pageref*{def:wa}}\\
+$F_\pi$, $\Gamma_\pi$ & the loop sum of a partition and its graph on blocks & \ref{ntsec:3} & \hyperref[def:Fpi]{p.~\pageref*{def:Fpi}}\\
+$\Omega$, $\sigma^2(\Omega)$ & scaled domain and limit of the variance per site & \ref{ntsec:3}, \ref{ntsec:1} & \hyperref[def:Omega]{p.~\pageref*{def:Omega}}, \hyperref[def:sigma]{p.~\pageref*{def:sigma}}\\
+$\sigma^2(f)$ & variance constant of the interval of fraction $f$ & \ref{ntsec:4} & \hyperref[def:sigmaf]{p.~\pageref*{def:sigmaf}}\\
+$c_m$, $t_m$ & coefficient of the entropy series and trace $\tr E_A^{2m}$ & \ref{ntsec:4} & \hyperref[def:cm]{p.~\pageref*{def:cm}}, \hyperref[def:tm]{p.~\pageref*{def:tm}}\\
+$\Upsilon_{mm'}$ & limit covariance per site of $t_m$ and $t_{m'}$ & \ref{ntsec:4} & \hyperref[def:upsilon]{p.~\pageref*{def:upsilon}}\\
+$\mathcal E(A)$ & additive energy of a region & \ref{sec:shape} & \hyperref[def:energy]{p.~\pageref*{def:energy}}\\
+$\mathcal E_3(A)$, $r(h)$ & third energy, the sum of $r(h)^3$, and the number $\abs{A\cap(A+h)}$ of pairs at difference $h$ & \ref{sec:shape} & \hyperref[def:energy3]{p.~\pageref*{def:energy3}}\\
+$D_+$ & diagonal matrix of the occupation bits & \ref{ntsec:3} & \hyperref[def:Dplus]{p.~\pageref*{def:Dplus}}\\
+$\iota_b$ & the inclusion of the coordinates owned by one bit & \ref{ntsec:3} & \hyperref[def:iota]{p.~\pageref*{def:iota}}\\
+$\mathsf a$, $h_{\mathsf a}$ & order of a R\'enyi entropy and its binary function & \ref{ntsec:3} & \hyperref[def:order]{p.~\pageref*{def:order}}\\
+$p_\alpha(k)$ & probability that $n_{k\alpha}=1$ & \ref{ntsec:3} & \hyperref[def:pk]{p.~\pageref*{def:pk}}\\
+$s_\Omega(q)$, $\sigma^2_\Omega(q)$ & mean and variance per site at constant filling $q$ & \ref{ntsec:3} & \hyperref[def:sq]{p.~\pageref*{def:sq}}\\
+\end{longtable}
+
+
+\end{document}
