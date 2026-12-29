@@ -8,6 +8,12 @@ The paper is `typical-eigenstate-entanglement-free-fermions.tex` / `typical-eige
 
 Python 3 with numpy, scipy and matplotlib. Run from the `code/` folder, for example `python area_law_fig.py`. Some searches take hours.
 
+Three programs take arguments:
+
+    python certified_bounds.py ../data/moments.jsonl 1/2    (or 1/4)
+    python fifth_order_homometric.py "six points"           (or "nine points")
+    python run_exact.py out.jsonl at:3:1/2 series:2         (items are at:m:p/q or series:m)
+
 - `code/area_law_fig.py`: Figure: the difference from the reference chain for the ground state and for typical states.
 - `code/certified_bounds.py`: Two-sided certified bounds for s = S_A / (|A| ln 2) from exact moments.
 - `code/check_identity.py`: Exact finite-size identity, checked by brute force over all 2^V eigenstates:
