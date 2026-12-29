@@ -1,5 +1,7 @@
 # Typical eigenstate entanglement of translation-invariant free fermions
 
+Yitzchak Shmalo. Hackl, Vidmar, Rigol and Bianchi conjectured that, to leading order in the volume, the average eigenstate entanglement of a translation-invariant quadratic fermion Hamiltonian does not depend on the Hamiltonian. We prove this in every dimension, state by state. For regions of a fixed shape the variance over eigenstates is of the order of the volume, with a Gaussian limit common to all Hamiltonians. In thermal and generalised Gibbs ensembles, mean and variance are momentum averages of their values at constant filling. In a chain away from criticality two Hamiltonians give almost every eigenstate the same entropy up to a vanishing error. The common curve is a sum of volumes of flow polytopes. This gives seven terms at small fraction, bounds at two fractions, and a proof that it lies below the curve of random Gaussian states. It depends on the shape of the region. For the particle-conserving model with one orbital per site on a finite abelian group, the additive energy of a small region governs its average and fluctuations. A region of positive density has a variance of the order of the volume exactly when one of its Fourier coefficients is that large.
+
 The paper is `typical-eigenstate-entanglement-free-fermions.tex` / `typical-eigenstate-entanglement-free-fermions.pdf`; its figures are in `fig/`.
 
 ## Programs
